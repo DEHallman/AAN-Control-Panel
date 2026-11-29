@@ -27,7 +27,7 @@ The Automated Assistant Network is a collection of arduino/ESP32 based nodes tha
 
 ### CP-01 - Control Panel Version 1
 
-This node allows the user to monitor and control ANN nodes.  The user interacts with a touchscreen to monitor and control the other nodes.  The screens are written using LVGL.  There are general screens and screens specific to node types.   See the .bmpr and screen mockup images for details of the screens.
+This node allows the user to monitor and control AAN nodes.  The user interacts with a touchscreen to monitor and control the other nodes.  The screens are written using LVGL.  There are general screens and screens specific to node types.   See the .bmpr and screen mockup images for details of the screens.
 
 Node Type: CP-01
 
