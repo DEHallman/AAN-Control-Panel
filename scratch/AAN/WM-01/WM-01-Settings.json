@@ -1,0 +1,12 @@
+{
+  "subscribers": [3232321],
+  "environmentSamplingIntervalSeconds": 15,
+  "environmentReportIntervalMinutes":5,
+  "environmentReportEnabled":true,
+  "temperatureAlert": [35.0,null,true],
+  "pressureAlert": [35.0,70.0,true],
+  "humidityAlert": [null,80.0,false],
+  "windSpeedAlert":[null,10.0,true],
+  "rainAlert":[null,1.0,true]
+}
+
