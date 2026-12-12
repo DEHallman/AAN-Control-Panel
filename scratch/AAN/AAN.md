@@ -430,14 +430,14 @@ Location: To the right of the Alerts table
 Used to scroll the entires in the Alerts table.  
 
 ######## Process
-Event: Click/click and drag or scroll
+Event: Click/click and drag or scroll the Alerts table entries
 
 ####### Weather Values Scrollbar
 Location: To the right
 Used to scroll the weather values area.  This being put in to standardize entry type screens as well as prepare of additional settings.
 
 ######## Process
-Event: Click/click and drag or scroll
+Event: Click/click and drag or scroll the weather values area
 
 #### Processes
 
