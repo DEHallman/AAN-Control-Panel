@@ -5,6 +5,7 @@
     - [CP-01 - Control Panel Version 1](#cp-01---control-panel-version-1)
       - [Hardware](#hardware)
         - [Real Time Clock (RTC)](#real-time-clock-rtc)
+        - [Permanant Storage](#permanant-storage)
       - [Properties](#properties)
         - [alertAudio](#alertaudio)
       - [Screens](#screens)
@@ -29,18 +30,56 @@
             - [Nodes - Column Sort Order Controls](#nodes---column-sort-order-controls)
               - [Process](#process-6)
         - [CP-01- General Settings](#cp-01--general-settings)
-          - [Display Elements](#display-elements-1)
+          - [Common Display Elements](#common-display-elements)
             - [Date/Time](#datetime-1)
-            - [Mesh Node ID](#mesh-node-id)
-          - [Control/Entry Elements](#controlentry-elements-1)
+          - [Common Control/Entry Elements](#common-controlentry-elements)
             - [Home Button](#home-button-1)
               - [Process](#process-7)
+          - [General Settings - General Tab Display Elements](#general-settings---general-tab-display-elements)
+            - [Mesh Node ID](#mesh-node-id)
+          - [General Settings - General Tab Control/Entry Elements](#general-settings---general-tab-controlentry-elements)
             - [Date Entry Field](#date-entry-field)
               - [Process](#process-8)
             - [Time Entry Field](#time-entry-field)
               - [Process](#process-9)
             - [Save Button](#save-button)
               - [Process](#process-10)
+            - [Nodes - Scrollbar](#nodes---scrollbar-1)
+              - [Process](#process-11)
+          - [General Settings - Nodes Tab Display Elements](#general-settings---nodes-tab-display-elements)
+            - [Nodes Count](#nodes-count)
+          - [General Settings - Nodes Tab Combination Display Elements and Control/Entry Elements](#general-settings---nodes-tab-combination-display-elements-and-controlentry-elements)
+            - [Nodes Table](#nodes-table-1)
+              - [Process](#process-12)
+          - [General Settings - Nodes Tab Control/Entry Elements](#general-settings---nodes-tab-controlentry-elements)
+            - [Save Button](#save-button-1)
+              - [Process](#process-13)
+        - [WM-01 Node Screen](#wm-01-node-screen)
+          - [Header Display Elements](#header-display-elements)
+            - [Date/Time](#datetime-2)
+            - [Alert Status (Colored square Green, Red, or Yellow)](#alert-status-colored-square-green-red-or-yellow)
+            - [meshNodeID (e.g. 34848484)](#meshnodeid-eg-34848484)
+            - [Last Message Receiveed Date and Time](#last-message-receiveed-date-and-time)
+          - [Header Control/Entry Elements](#header-controlentry-elements)
+            - [Home Button](#home-button-2)
+              - [Process](#process-14)
+            - [Nodes - Ping Button](#nodes---ping-button-1)
+              - [Process](#process-15)
+          - [Dashboard Tab Display Elements](#dashboard-tab-display-elements)
+            - [Alerts Table](#alerts-table)
+            - [Last Weather Update Received](#last-weather-update-received)
+            - [Temperature](#temperature)
+            - [Pressure](#pressure)
+            - [Humidity](#humidity)
+            - [Wind Speed](#wind-speed)
+            - [Rain](#rain)
+          - [Dashboard Tab Control/Entry Elements](#dashboard-tab-controlentry-elements)
+            - [Get Button](#get-button)
+              - [Process](#process-16)
+            - [Alerts Scrollbar](#alerts-scrollbar)
+              - [Process](#process-17)
+            - [Weather Values Scrollbar](#weather-values-scrollbar)
+              - [Process](#process-18)
       - [Processes](#processes)
     - [WM-01 - Laundry Weather Monitor](#wm-01---laundry-weather-monitor)
       - [Hardware](#hardware-1)
@@ -108,6 +147,9 @@ This is the more advanced model than that used in ANN-Control-Panel.
 
 This version of the display has Real Time Clock that should be used to store/retrieve the date/time.  The CP-01 General Settings screen allows the user to update the date and/or time.
 
+###### Permanant Storage
+This display has a 32GB flash card.  This should be used for permanant storage.  
+
 #### Properties
 
 List the properties that CP-01 needs to maintain.  Some properties should be stored in permananent storage so they can be retrieved later.  
@@ -117,7 +159,6 @@ List the properties that CP-01 needs to maintain.  Some properties should be sto
 Permanant: true
 Default: true
 This property is a boolean that specifies if the buzzer should be sounded when an alert occurs.  
-
 
 #### Screens
 
@@ -235,21 +276,16 @@ Event: Click
 
 ##### CP-01- General Settings
 
-This screen updates the general settings for CP-01.
+This screen updates the general settings for CP-01. It contains a tab control that holds multiple tabs.  The common display and control elements are described first. Then, the display and control elements are described for each tab.
 
-###### Display Elements
+###### Common Display Elements
 
 ####### Date/Time
 Location: Upper Right Corner
 This displays the current date and time that can be retrieved using the RTC.  The time displayed should be updated every minute.
 
-####### Mesh Node ID
-Location: Main entry area, 1st entry line
-In the Balsamiq model it looks like an entry field.  This is incorrect.  The listed value should be display only.  You can use the painlessMesh library to retrieve the meshNodeID for this value.
+###### Common Control/Entry Elements
 
-###### Control/Entry Elements
-
-There is a Cancel button shown in the Balsamiq model.  Ignore it.  It is not needed.
 
 ####### Home Button
 Location: Upper left corner
@@ -260,6 +296,16 @@ Takes the user directly to the Dashboard
 Event: Click
 
 1. Go to the CP-01- Main Dashboard screen
+
+
+###### General Settings - General Tab Display Elements
+
+####### Mesh Node ID  
+Location: Main entry area, 1st entry line  
+This shows the CP-01's meshNodeID (e.g. 3232321).  Use the painlessMesh library to retrieve the meshNodeID for this value.
+
+###### General Settings - General Tab Control/Entry Elements
+
 
 ####### Date Entry Field
 Location: Main entry area, 2nd entry line
@@ -298,7 +344,6 @@ Event: Click
 
 Changes to the time are temporarily remembered.
 
-
 ####### Nodes - Scrollbar
 Location: Main entry area to the right
 Used to scroll the main entry area.  This being put in to standardize entry type screens as well as prepare of additional settings.
@@ -306,13 +351,56 @@ Used to scroll the main entry area.  This being put in to standardize entry type
 ######## Process
 Event: Click/click and drag or scroll
 
+###### General Settings - Nodes Tab Display Elements
+
+####### Nodes Count
+Location: In parentheses to the right of the Nodes label
+This is a count of the number of nodes monitored/managed.
+
+###### General Settings - Nodes Tab Combination Display Elements and Control/Entry Elements
+
+
+####### Nodes Table
+Location: Below the Nodes label.  It is the main content of this tab
+This is for both display and editing.  Lists the following columns:
+1. Mesh Node ID (number string/editable):  The meshNodeID of the associated node.
+2. Name (string/editable): Name of the node
+3. Description (string/editable): A description of the node
+4. Type (selectable):  Dropdown combobox that shows/edits the type of the node.  At this point there is only the WM-01 type.  In the future there will be other types.
+
+Editable means the user can put focus on the cell and start editing.  For the following fields:
+* Mesh Node ID
+* Name
+* Description
+a keyboard should be displayed that allows editing.  Mesh Node ID should only contain numbers.  
+
+######## Process
+Event: User makes changes
+1. The changes are temporarily saved
+2. Enable the Save button
+
+
+
+###### General Settings - Nodes Tab Control/Entry Elements
+
+
+####### Save Button
+Location: Upper right of tab content above the Add button
+The button is enabled if any changes are made to any values in the Nodes table.  Otherwise it is disabled.  When pressed it saves the updated nodes information.
+
+######## Process
+Event: Click
+1. Save the changes made in the Nodes table to permanant storage
+2. Disable the Save button
 
 
 
 ##### WM-01 Node Screen
-This screen has a common header with a tab control with a number of tabs.  The Dashboard tab is the default view shown when going to a node of this type.  The header display and control elements will be described and then the different tab display and control elements will be described.
+
+This screen has a common header with a tab control containing a number of tabs.  The Dashboard tab is the default view shown when going to a node of this type.  The header display and control elements will be described and then the different tab display and control elements will be described.
 
 ###### Header Display Elements
+
 These are the display elements at the top of the screen and are the same for all tabs.
 
 ####### Date/Time
@@ -327,30 +415,27 @@ This displays the latest status color (in a box) for the node.
 Location: Upper Left 2nd line to the right of the Alert Status
 This displays the node's meshNodeID of the current node. The meshNodeID is pulled from the local config/memory node info.
 
-####### Last Message Receiveed
-Location: Upper Left 3rd line 
+####### Last Message Receiveed Date and Time  
+Location: Upper Left 3rd line   
 This displays the date and time of the last message received from the node.  This should be updated every minute.
 
-
-
 ###### Header Control/Entry Elements
+
 These are the control/entry elements at the top of the screen and are the same for all tabs.
 
-####### Home Button
-Location: Upper left corner
-This is the icon that looks like a little house.
-Takes the user directly to the Dashboard
+####### Home Button  
+Location: Upper left corner  
+This is the icon that looks like a little house.  
+Takes the user directly to the CP-01 Dashboard screen.
 
 ######## Process
 Event: Click
 
 1. Go to the CP-01- Main Dashboard screen
 
-
-
-####### Nodes - Ping Button
-Location: 3rd line far right
-Used to determine if the node is accessible by sending a ping to the associaed node
+####### Nodes - Ping Button  
+Location: 3rd line far right  
+Used to determine if the node is accessible by sending a ping to the associaed node.
 
 ######## Process
 Event: Click
@@ -361,22 +446,18 @@ Note: The node should respond with a Ping response thereby updating the Last Mes
 
 ###### Dashboard Tab Display Elements
 
-
-
-####### Alerts Table
-Location: Tab area under the Alerts label
+####### Alerts Table  
+Location: In tab area under the Alerts label  
 This displays a table for all alerts for the node.  It shows the following fields:
+
 * Date/Time
 * Name of the alert
 * Alert value
 * Description of the alert
 
-
 ####### Last Weather Update Received 
 Location: The Tab area under the Alerts table
 This displays the last date and time a Weather update was received.  This value is stored by the CP-01 node whenever it receives a weather message.  
-
-
 
 ####### Temperature 
 Location: Last Weather Update Section - position 1
@@ -384,13 +465,11 @@ This displays the temperature received in the last weather message.   The view s
 
 This value should be updated every time the weather values have been updated for the associated node.
 
-
 ####### Pressure 
 Location: Last Weather Update Section - position 2
 This displays the pressure received in the last weather message.   The view should look like some kind of range as well as the actual pressure number in inHG.  Pick the best LVGL option for displaying a pressure.  
 
 This value should be updated every time the weather values have been updated for the associated node.
-
 
 ####### Humidity 
 Location: Last Weather Update Section - position 3
@@ -398,13 +477,11 @@ This displays the humidity received in the last weather message.   The view shou
 
 This value should be updated every time the weather values have been updated for the associated node.
 
-
 ####### Wind Speed 
 Location: Last Weather Update Section - position 4
 This displays the wind speed received in the last weather message.   The view should look like some kind of range as well as the actual wind speed number in MPH.  Pick the best LVGL option for displaying wind speed MPH. pressure.  
 
 This value should be updated every time the weather values have been updated for the associated node.
-
 
 ####### Rain 
 Location: Last Weather Update Section - position 5
@@ -510,10 +587,10 @@ This process is run when the node is turned on.
 1. Determine if the WM-01-Settings.json exists
 
    1.1.  If it does not exist:  
-          1.1.1. Create it with the default values in Permananc Memory  
-          1.1.2. Read the appropriate properties into working memory  
-        1.2. If it does exist:  
-          1.2.1. Read the appropriate properties into working memory
+           1.1.1. Create it with the default values in Permananc Memory  
+           1.1.2. Read the appropriate properties into working memory  
+         1.2. If it does exist:  
+           1.2.1. Read the appropriate properties into working memory
 
 ##### Weather Sampling
 
@@ -536,8 +613,8 @@ Trigger:  Starts when the environmentSamplingIntervalSeconds interval has.
 9. If any weather property requires an alert for an enabled alert
 
    9.1. For each subscriber  
-          9.1.1. Generate a weather report message  
-          9.1.2. Send the message to the subscriber
+           9.1.1. Generate a weather report message  
+           9.1.2. Send the message to the subscriber
 
 ##### Rain Detected
 
@@ -567,7 +644,7 @@ Trigger:  A ping message (mtp:1) is received from another node, normally the Con
 2. Generate a ping response message (mtp:0)
 
    2.1 Use the fni as the tni
-        2.2 Use the node's meshNodeID as the fni
+         2.2 Use the node's meshNodeID as the fni
 3. Send the ping response messasge (mtp:0) to the fni
 
 ##### Weather Report
@@ -582,7 +659,7 @@ Trigger: Executed whenever weatherReportingEnabled is true and weatherReportingF
 2. For each subscriber meshNodeID
 
    2.1 Generate the weather report message (mtp:5) for that subscriber
-        2.2. Send the message to that subscriber
+         2.2. Send the message to that subscriber
 
 ##### Handle Subscribe Request
 
@@ -596,7 +673,7 @@ Trigger: Executed whenever subscribe message (mtp:2) is received
 2. If the subscriber is not in the list
 
    2.1 Add the subscriber to the working memory subscribers list
-        2.2 Update the permanant memory subscribers with the updated list
+         2.2 Update the permanant memory subscribers with the updated list
 
 ##### Handle Unsubscribe Request
 
@@ -610,7 +687,7 @@ Trigger: Executed whenever unsubscribe message (mtp:3) is received
 2. If the subscriber is in the list
 
    2.1 Remove the subscriber from the working memory subscribers list  
-       2.2 Update the permanant memory subscribers with the updated list
+        2.2 Update the permanant memory subscribers with the updated list
 
 ##### Handle WeatherReportRequest
 
