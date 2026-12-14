@@ -148,6 +148,7 @@ This is the more advanced model than that used in ANN-Control-Panel.
 This version of the display has Real Time Clock that should be used to store/retrieve the date/time.  The CP-01 General Settings screen allows the user to update the date and/or time.
 
 ###### Permanant Storage
+
 This display has a 32GB flash card.  This should be used for permanant storage.  
 
 #### Properties
@@ -191,9 +192,13 @@ The nodes table is a scrollable table that lists the monitored nodes.  Each line
 * Name of the node
 * The description of the node
 * Last Date/Time that a message was received
+* Subscribed
+  * Follow the rules for showing Subscribed described in the General Settings - Nodes Screen.  
 * Actions (specified in Control/Entry Elements)
 
 The Status and Last Date/Time should be updated automatically whenever it changes.
+
+Nodes table columns that can be sorted are noted with Balsamiq sort image/icons.  If one exists it means that the rows can be sorted ascending or descending.
 
 ###### Control/Entry Elements
 
@@ -229,9 +234,13 @@ Event: Click
 
 1. Go to the **GP-01 General Settings** screen
 
-####### Nodes - View Button
-Location: Nodes table far right to the left of the Ping button
-Used to take the user to the associaed nodes node dashboard screen
+####### Nodes - View Button  
+Location: Nodes table far right to the left of the Ping button  
+Used to take the user to the associaed node's dashboard screen.  The type determines the types of screen to go to.  
+
+
+
+e.g.  If the type is WM-01 then the user should be taken to the WM-01 Dashboard (Dashboard tab)
 
 ######## Process
 Event: Click
@@ -256,23 +265,7 @@ Used to scroll the nodes in the table
 ######## Process
 Event: Click/click and drag or scroll
 
-1. Scroll the nodes in the table
 
-####### Nodes - Column Sort Order Controls
-Location: Nodes table to the far right of each column label
-Used to sort the nodes by the particular column (ascending or descending). In the Balsamiq model the sort controls are shown as arrows one over the other.   You can use whatever control is appropriate for LVGL.
-
-The default sort order for the Nodes table is the Status column (ascending).
-
-######## Process
-Event: Click
-
-1. If this is not the currentl sort column
-
-   1.1 Sort by this column (default as ascending)
-2. If this is the current sort column
-
-   2.1 Reverse the sort order (e.g. if ascending switch to descending)
 
 ##### CP-01- General Settings
 
@@ -286,7 +279,6 @@ This displays the current date and time that can be retrieved using the RTC.  Th
 
 ###### Common Control/Entry Elements
 
-
 ####### Home Button
 Location: Upper left corner
 This is the icon that looks like a little house.
@@ -297,7 +289,6 @@ Event: Click
 
 1. Go to the CP-01- Main Dashboard screen
 
-
 ###### General Settings - General Tab Display Elements
 
 ####### Mesh Node ID  
@@ -305,7 +296,6 @@ Location: Main entry area, 1st entry line
 This shows the CP-01's meshNodeID (e.g. 3232321).  Use the painlessMesh library to retrieve the meshNodeID for this value.
 
 ###### General Settings - General Tab Control/Entry Elements
-
 
 ####### Date Entry Field
 Location: Main entry area, 2nd entry line
@@ -344,8 +334,8 @@ Event: Click
 
 Changes to the time are temporarily remembered.
 
-####### Nodes - Scrollbar
-Location: Main entry area to the right
+####### Scrollbar  
+Location: Main entry area to the right  
 Used to scroll the main entry area.  This being put in to standardize entry type screens as well as prepare of additional settings.
 
 ######## Process
@@ -359,30 +349,42 @@ This is a count of the number of nodes monitored/managed.
 
 ###### General Settings - Nodes Tab Combination Display Elements and Control/Entry Elements
 
-
 ####### Nodes Table
 Location: Below the Nodes label.  It is the main content of this tab
 This is for both display and editing.  Lists the following columns:
+
 1. Mesh Node ID (number string/editable):  The meshNodeID of the associated node.
 2. Name (string/editable): Name of the node
 3. Description (string/editable): A description of the node
 4. Type (selectable):  Dropdown combobox that shows/edits the type of the node.  At this point there is only the WM-01 type.  In the future there will be other types.
+5. Subscribed
+   5.1.  If the last message related to subscription was a subscribe, show a check in the checkbox
+   5.2.  If the last message related to subscription was an unsubscribe, show an empty checkbox
+  The system needs to remember the last type of subscription message sent to this node. 
+6. Actions
+  6.1 Described in the Controls section
+
 
 Editable means the user can put focus on the cell and start editing.  For the following fields:
+
 * Mesh Node ID
 * Name
 * Description
+
 a keyboard should be displayed that allows editing.  Mesh Node ID should only contain numbers.  
+
+Selectable controls:
+* Type - a dropdown combobox
 
 ######## Process
 Event: User makes changes
+
 1. The changes are temporarily saved
 2. Enable the Save button
 
-
+Nodes table columns that can be sorted are noted with Balsamiq sort image/icons.  If one exists it means that the rows can be sorted ascending or descending.
 
 ###### General Settings - Nodes Tab Control/Entry Elements
-
 
 ####### Save Button
 Location: Upper right of tab content above the Add button
@@ -390,10 +392,48 @@ The button is enabled if any changes are made to any values in the Nodes table. 
 
 ######## Process
 Event: Click
+
 1. Save the changes made in the Nodes table to permanant storage
 2. Disable the Save button
 
+####### Delete Button 
+Location: One for each row in the Nodes table far right
+The button allows the user to delete the node so that it is no longer monitored.
 
+######## Process
+Event: Click
+
+1. With some kind of popup confirm the user really wants to delete the node.
+2. If the user confirms they want to delete
+
+   2.1. Delete the node
+     2.1.1 It should not be visible in the nodes list and no alerts should be handled for it
+     2.1.2 Anything related to the node should be removed
+
+####### Add Button 
+Location: Located above the Nodes table to the right
+The button allows the user to add a new node with default values to the Nodes table.
+
+######## Process
+Event: Click
+
+1. Add a row below the last row in the Nodes table.
+
+   1.1. Default values
+     1.1.1. Mesh Node ID:  ##########
+     1.1.2. Name: New Node
+     1.1.2. Description: New Node
+     1.1.3. Type:  Blank/not-selected
+     1.1.4. Subscribed: Not checked
+
+####### Nodes - Scrollbar
+Location: Nodes table Scrollbar far right
+Used to scroll the nodes in the table
+
+######## Process
+Event: Click/click and drag or scroll
+
+1. Scroll the nodes in the table
 
 ##### WM-01 Node Screen
 
@@ -416,7 +456,7 @@ Location: Upper Left 2nd line to the right of the Alert Status
 This displays the node's meshNodeID of the current node. The meshNodeID is pulled from the local config/memory node info.
 
 ####### Last Message Receiveed Date and Time  
-Location: Upper Left 3rd line   
+Location: Upper Left 3rd line  
 This displays the date and time of the last message received from the node.  This should be updated every minute.
 
 ###### Header Control/Entry Elements
@@ -587,10 +627,10 @@ This process is run when the node is turned on.
 1. Determine if the WM-01-Settings.json exists
 
    1.1.  If it does not exist:  
-           1.1.1. Create it with the default values in Permananc Memory  
-           1.1.2. Read the appropriate properties into working memory  
-         1.2. If it does exist:  
-           1.2.1. Read the appropriate properties into working memory
+            1.1.1. Create it with the default values in Permananc Memory  
+            1.1.2. Read the appropriate properties into working memory  
+          1.2. If it does exist:  
+            1.2.1. Read the appropriate properties into working memory
 
 ##### Weather Sampling
 
@@ -613,8 +653,8 @@ Trigger:  Starts when the environmentSamplingIntervalSeconds interval has.
 9. If any weather property requires an alert for an enabled alert
 
    9.1. For each subscriber  
-           9.1.1. Generate a weather report message  
-           9.1.2. Send the message to the subscriber
+            9.1.1. Generate a weather report message  
+            9.1.2. Send the message to the subscriber
 
 ##### Rain Detected
 
@@ -644,7 +684,7 @@ Trigger:  A ping message (mtp:1) is received from another node, normally the Con
 2. Generate a ping response message (mtp:0)
 
    2.1 Use the fni as the tni
-         2.2 Use the node's meshNodeID as the fni
+          2.2 Use the node's meshNodeID as the fni
 3. Send the ping response messasge (mtp:0) to the fni
 
 ##### Weather Report
@@ -659,7 +699,7 @@ Trigger: Executed whenever weatherReportingEnabled is true and weatherReportingF
 2. For each subscriber meshNodeID
 
    2.1 Generate the weather report message (mtp:5) for that subscriber
-         2.2. Send the message to that subscriber
+          2.2. Send the message to that subscriber
 
 ##### Handle Subscribe Request
 
@@ -673,7 +713,7 @@ Trigger: Executed whenever subscribe message (mtp:2) is received
 2. If the subscriber is not in the list
 
    2.1 Add the subscriber to the working memory subscribers list
-         2.2 Update the permanant memory subscribers with the updated list
+          2.2 Update the permanant memory subscribers with the updated list
 
 ##### Handle Unsubscribe Request
 
@@ -687,7 +727,7 @@ Trigger: Executed whenever unsubscribe message (mtp:3) is received
 2. If the subscriber is in the list
 
    2.1 Remove the subscriber from the working memory subscribers list  
-        2.2 Update the permanant memory subscribers with the updated list
+         2.2 Update the permanant memory subscribers with the updated list
 
 ##### Handle WeatherReportRequest
 
