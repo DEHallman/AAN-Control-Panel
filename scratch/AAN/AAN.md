@@ -132,6 +132,73 @@
                 - [Process](#process-40)
               - [Rain On/Off switch](#rain-onoff-switch)
                 - [Process](#process-41)
+          - [General Settings Tab](#general-settings-tab)
+            - [General Settings Tab Display Elements](#general-settings-tab-display-elements)
+              - [Subscription Last Action Date/Time](#subscription-last-action-datetime)
+            - [General Settings Tab Control/Entry Elements](#general-settings-tab-controlentry-elements)
+              - [Save button](#save-button-3)
+                - [Process](#process-42)
+              - [Tab Scrollbar](#tab-scrollbar-2)
+                - [Process](#process-43)
+              - [Mesh Node ID Entry](#mesh-node-id-entry)
+                - [Process](#process-44)
+              - [Name Entry](#name-entry)
+                - [Process](#process-45)
+              - [Description Entry](#description-entry)
+                - [Process](#process-46)
+              - [Subscribe Button](#subscribe-button)
+                - [Process](#process-47)
+              - [Unsubscribe Button](#unsubscribe-button)
+                - [Process](#process-48)
+          - [Node Settings Tab](#node-settings-tab)
+            - [Node Settings Tab Display Elements](#node-settings-tab-display-elements)
+            - [Node Settings Tab Control/Entry Elements](#node-settings-tab-controlentry-elements)
+              - [Get Button](#get-button-1)
+                - [Process](#process-49)
+              - [Set Button](#set-button)
+                - [Process](#process-50)
+              - [Environment Sampling Seconds](#environment-sampling-seconds)
+                - [Process](#process-51)
+              - [Environment Report Minutes](#environment-report-minutes)
+                - [Process](#process-52)
+              - [Environment Report Enabled](#environment-report-enabled)
+                - [Process](#process-53)
+              - [Disable All button](#disable-all-button-1)
+                - [Process](#process-54)
+              - [Enable All button](#enable-all-button-1)
+                - [Process](#process-55)
+              - [Tab Scrollbar](#tab-scrollbar-3)
+                - [Process](#process-56)
+              - [Temperature (Below)](#temperature-below-1)
+                - [Process](#process-57)
+              - [Temperature (Above)](#temperature-above-1)
+                - [Process](#process-58)
+              - [Temperature On/Off switch](#temperature-onoff-switch-1)
+                - [Process](#process-59)
+              - [Pressure (Below)](#pressure-below-1)
+                - [Process](#process-60)
+              - [Pressure (Above)](#pressure-above-1)
+                - [Process](#process-61)
+              - [Pressure On/Off switch](#pressure-onoff-switch-1)
+                - [Process](#process-62)
+              - [Humidity (Below)](#humidity-below-1)
+                - [Process](#process-63)
+              - [Humidity (Above)](#humidity-above-1)
+                - [Process](#process-64)
+              - [Humidity On/Off switch](#humidity-onoff-switch-1)
+                - [Process](#process-65)
+              - [Wind Speed (Below)](#wind-speed-below-1)
+                - [Process](#process-66)
+              - [Wind Speed (Above)](#wind-speed-above-1)
+                - [Process](#process-67)
+              - [Wind Speed On/Off switch](#wind-speed-onoff-switch-1)
+                - [Process](#process-68)
+              - [Rain (Below)](#rain-below-1)
+                - [Process](#process-69)
+              - [Rain (Above)](#rain-above-1)
+                - [Process](#process-70)
+              - [Rain On/Off switch](#rain-onoff-switch-1)
+                - [Process](#process-71)
       - [Processes](#processes)
     - [WM-01 - Laundry Weather Monitor](#wm-01---laundry-weather-monitor)
       - [Hardware](#hardware-1)
@@ -828,6 +895,348 @@ Event: User turns on/off
 
 1. State is temporarily saved
 2. Save button is enabled
+
+
+###### General Settings Tab
+The General Settings Tab allows the user to update general information about the node and to subscribe/unsubscribe.
+
+
+####### General Settings Tab Display Elements
+
+######## Subscription Last Action Date/Time
+Location: In tab content,to the right of the "Last Action Date/Time" label.
+Shows the last action and date/time of the action.  This could either be a subscription or an unsubscription.
+
+
+####### General Settings Tab Control/Entry Elements
+
+######## Save button
+Location: Upper right of tab content area
+If enabled saves any changes to permanant storage.
+
+######### Process
+Event: Click
+
+1. All values are permanantly stored
+2. Save button is disabled
+3. Alert state is changed as needed
+
+
+######## Tab Scrollbar
+Location: To the right
+Used to scroll the entire tab content area.  This being put in to standardize entry type screens as well as prepare of additional settings.
+
+######### Process
+Event: Click/click and drag or scroll the tab content area
+
+
+######## Mesh Node ID Entry
+Location: In tab content, next to the "Mesh Node ID:" label
+Allows the user to enter the meshNodeID used to send/receive messages from the node.
+
+######### Process
+Event: Click
+
+1. Value is temporarily stored
+2. Save button is enabled
+
+######## Name Entry
+Location: In tab content, next to the "Name:" label
+Allows the user to enter the name of the node.
+
+######### Process
+Event: Click
+
+1. Value is temporarily stored
+2. Save button is enabled
+
+
+######## Description Entry
+Location: In tab content, next to the "Description:" label
+Allows the user to enter the description of the node.
+
+######### Process
+Event: Click
+
+1. Value is temporarily stored
+2. Save button is enabled
+
+
+######## Subscribe Button
+Location: In tab content, under the "Last Action Date/Time:" Label, to the left of the Unsubscribe buttonn
+Allows the user to send a subscribe message to the associated node.
+
+######### Process
+Event: Click
+
+1. A subscribe message is sent to the node
+
+
+######## Unsubscribe Button
+Location: In tab content, under the "Last Action Date/Time:" Label, to the right of the Subscribe buttonn
+Allows the user to send an unsubscribe message to the associated node.
+
+######### Process
+Event: Click
+
+1. An unsubscribe message is sent to the node
+
+
+
+
+
+
+###### Node Settings Tab
+The Node Settings Tab allows the user to get and set settings used by the node.  The user would normally follow the following process:
+
+1. User clicks the Get button
+2. A GetSettings message is sent to the node
+3. The node sends a GetSettingsReport message to this CP-01 (this node)
+4. The Node Settings values are updated on the screen and the Set button is enabled.
+5. The user updates the values
+6. The user clicks the Set button
+7. A setSettings message is sent to the node with the updated values
+
+
+
+
+####### Node Settings Tab Display Elements
+
+None
+
+
+####### Node Settings Tab Control/Entry Elements
+The settings on this tab are blank until the user does a Get.  The Set button is disabled until all the values are entered by the user or the Get fills them and the user has changed them.
+
+######## Get Button
+Location: In tab content, at the top right to the left of the Set button
+Allows the user to send a get settings message to the associated node.  This will allow you to see the latest settings.
+
+######### Process
+Event: Click
+
+1. A Get settings message is sent to the node
+
+
+######## Set Button
+Location: In tab content, at the top right to the right of the Get button
+Allows the user to send a set settings message to the associated node.  This will allow you to send the updated settings to the node.  This done if the Set button is enabled.
+
+######### Process
+Event: Click
+
+1. A Set settings message is sent to the node
+
+
+######## Environment Sampling Seconds
+Location: In tab content, at the right of the "Environment Sampling" label
+Allows the user to enter the number of seconds to wait between the node sampling the weather.
+
+######### Process
+Event: The user updates the value
+
+1. The value is temporarily stored
+2. The Set button is enabled if there are values for all fields
+
+######## Environment Report Minutes
+Location: In tab content, at the right of the "Environment Report" label
+Allows the user to enter the number of minutes to wait between the node sending the weather report.
+
+######### Process
+Event: The user updates the value
+
+1. The value is temporarily stored
+2. The Set button is enabled if there are values for all fields.
+
+######## Environment Report Enabled
+Location: In tab content, at the right of the "Environment Report Label" label
+Allows the user to enable/disable the Environment Report.  When sent this will let the node know if it should send weather reports.
+
+######### Process
+Event: The user enables/disables
+
+1. The value is temporarily stored
+2. The Set button is enabled if there are values for all fields.
+
+
+######## Disable All button
+Location: Line below the "Below" "Above" column labels/to the right
+Turns off/disables all On/Off switches
+
+######### Process
+Event: Click
+
+1. All Enabled On/Off switches are turned off/disabled
+2. State is stored temporarily
+3. Set button is enabled
+
+######## Enable All button
+Location: Line below the "Below" "Above" column labels/to the right of the "Disable All" button
+Turns on/enables all On/Off switches
+
+######### Process
+Event: Click
+
+1. All Enabled On/Off switches are turned on/enabled
+2. State is stored temporarily
+3. Set button is enabled
+
+######## Tab Scrollbar
+Location: To the right
+Used to scroll the entire tab content area.  This being put in to standardize entry type screens as well as prepare of additional settings.
+
+######### Process
+Event: Click/click and drag or scroll the tab content area
+
+######## Temperature (Below)
+Location: Temperature line/Below column
+Number entry input.  Can be negative.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Temperature (Above)
+Location: Temperature line/Above column
+Number entry input.  Can be negative.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Temperature On/Off switch
+Location: Temperatur line/Enabled column
+On/Off switch
+
+######### Process
+Event: User turns on/off
+
+1. State is temporarily saved
+2. Set button is enabled
+
+######## Pressure (Below)
+Location: Pressure line/Below column
+Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Pressure (Above)
+Location: Pressure line/Below column
+Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Pressure On/Off switch
+Location: Pressure line/Enabled Column
+On/Off switch
+
+######### Process
+Event: User turns on/off
+
+1. State is temporarily saved
+2. Set button is enabled
+
+######## Humidity (Below)
+Location: Hunidity line/Below column
+Percentage Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Humidity (Above)
+Location: Humidity line /Above column
+Percentage Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Humidity On/Off switch
+Location: Humidity line/Enabled Column
+On/Off switch
+
+######### Process
+Event: User turns on/off
+
+1. State is temporarily saved
+2. Set button is enabled
+
+######## Wind Speed (Below)
+Location: Wind Speed line/Below column
+Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Wind Speed (Above)
+Location: Wind Speed line/Above column
+Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Wind Speed On/Off switch
+Location: Wind Speed line/Enabled column
+On/Off switch
+
+######### Process
+Event: User turns on/off
+
+1. State is temporarily saved
+2. Set button is enabled
+
+######## Rain (Below)
+Location: Rain line/Below column
+Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Rain (Above)
+Location: Rain line/Above column
+Number entry input.  Can only be positive.
+
+######### Process
+Event: User enters number
+
+1. Data is temporarily saved
+2. Set button is enabled
+
+######## Rain On/Off switch
+Location: Rain line/Enabled column
+On/Off switch
+
+######### Process
+Event: User turns on/off
+
+1. State is temporarily saved
+2. Set button is enabled
 
 #### Processes
 
