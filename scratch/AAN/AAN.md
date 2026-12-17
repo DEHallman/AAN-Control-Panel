@@ -1,1808 +1,1023 @@
 # Table of Contents
 
 - [Automated Assistant Network (AAN)](#automated-assistant-network-aan)
+  - [Conventions](#conventions)
+  - [Messages](#messages)
+    - [Message index](#message-index)
+    - [Envelope fields](#envelope-fields)
+    - [Common Messages](#common-messages)
+      - [Ping Response (0)](#ping-response-0)
+      - [Ping Request (1)](#ping-request-1)
+      - [Subscribe (2)](#subscribe-2)
+      - [Unsubscribe (3)](#unsubscribe-3)
+    - [WM-01 Messages](#wm-01-messages)
+      - [Alert triples](#alert-triples)
+      - [Weather Report Request (4)](#weather-report-request-4)
+      - [Weather Report (5)](#weather-report-5)
+      - [Get Settings (6)](#get-settings-6)
+      - [Get Settings Response (7)](#get-settings-response-7)
+      - [Set Settings (8)](#set-settings-8)
   - [Node Types](#node-types)
     - [CP-01 - Control Panel Version 1](#cp-01---control-panel-version-1)
       - [Hardware](#hardware)
-        - [Real Time Clock (RTC)](#real-time-clock-rtc)
-        - [Permanant Storage](#permanant-storage)
-      - [Properties](#properties)
-        - [alertAudio](#alertaudio)
+      - [Stored data](#stored-data)
+      - [Startup](#startup)
+      - [Associating messages with a node](#associating-messages-with-a-node)
       - [Screens](#screens)
-        - [CP-01- Main Dashboard](#cp-01--main-dashboard)
-          - [Display Elements](#display-elements)
-            - [Date/Time](#datetime)
-            - [Node Health Pie Chart](#node-health-pie-chart)
-            - [Nodes Table](#nodes-table)
-          - [Control/Entry Elements](#controlentry-elements)
-            - [Home Button](#home-button)
-              - [Process](#process)
-            - [Mute/Unmute Alerts Button](#muteunmute-alerts-button)
-              - [Process](#process-1)
-            - [Settings Button](#settings-button)
-              - [Process](#process-2)
-            - [Nodes - View Button](#nodes---view-button)
-              - [Process](#process-3)
-            - [Nodes - Ping Button](#nodes---ping-button)
-              - [Process](#process-4)
-            - [Nodes - Scrollbar](#nodes---scrollbar)
-              - [Process](#process-5)
-        - [CP-01- General Settings Screen](#cp-01--general-settings-screen)
-          - [Common Display Elements](#common-display-elements)
-            - [Date/Time](#datetime-1)
-          - [Common Control/Entry Elements](#common-controlentry-elements)
-            - [Home Button](#home-button-1)
-              - [Process](#process-6)
-            - [Tab headers](#tab-headers)
-              - [Process](#process-7)
-          - [General Tab](#general-tab)
-            - [General Tab - Display Elements](#general-tab---display-elements)
-              - [Mesh Node ID](#mesh-node-id)
-            - [General Tab - Control/Entry Elements](#general-tab---controlentry-elements)
-              - [Date Entry Field](#date-entry-field)
-                - [Process](#process-8)
-              - [Time Entry Field](#time-entry-field)
-                - [Process](#process-9)
-              - [Save Button](#save-button)
-                - [Process](#process-10)
-              - [Scrollbar](#scrollbar)
-                - [Process](#process-11)
-          - [Nodes Tab](#nodes-tab)
-            - [Nodes Tab - Display Elements](#nodes-tab---display-elements)
-              - [Nodes Count](#nodes-count)
-            - [Nodes Tab - Combination Display Elements and Control/Entry Elements](#nodes-tab---combination-display-elements-and-controlentry-elements)
-              - [Nodes Table](#nodes-table-1)
-                - [Process](#process-12)
-            - [Nodes Tab - Control/Entry Elements](#nodes-tab---controlentry-elements)
-              - [Save Button](#save-button-1)
-                - [Process](#process-13)
-              - [Delete Button](#delete-button)
-                - [Process](#process-14)
-              - [Add Button](#add-button)
-                - [Process](#process-15)
-              - [Nodes - Scrollbar](#nodes---scrollbar-1)
-                - [Process](#process-16)
+        - [CP-01 Main Dashboard](#cp-01-main-dashboard)
+        - [CP-01 General Settings](#cp-01-general-settings)
         - [WM-01 Node Screen](#wm-01-node-screen)
-          - [Header Display Elements](#header-display-elements)
-            - [Date/Time](#datetime-2)
-            - [Alert Status (Colored square Green, Red, or Yellow)](#alert-status-colored-square-green-red-or-yellow)
-            - [meshNodeID (e.g. 34848484)](#meshnodeid-eg-34848484)
-            - [Last Message Receiveed Date and Time](#last-message-receiveed-date-and-time)
-          - [Header Control/Entry Elements](#header-controlentry-elements)
-            - [Home Button](#home-button-2)
-              - [Process](#process-17)
-            - [Nodes - Ping Button](#nodes---ping-button-1)
-              - [Process](#process-18)
-            - [Tab headers](#tab-headers-1)
-              - [Process](#process-19)
           - [Dashboard Tab](#dashboard-tab)
-            - [Dashboard Tab - Display Elements](#dashboard-tab---display-elements)
-              - [Alerts Table](#alerts-table)
-              - [Last Weather Update Received](#last-weather-update-received)
-              - [Temperature](#temperature)
-              - [Pressure](#pressure)
-              - [Humidity](#humidity)
-              - [Wind Speed](#wind-speed)
-              - [Rain](#rain)
-            - [Dashboard Tab - Control/Entry Elements](#dashboard-tab---controlentry-elements)
-              - [Get Button](#get-button)
-                - [Process](#process-20)
-              - [Alerts Scrollbar](#alerts-scrollbar)
-                - [Process](#process-21)
-              - [Tab Scrollbar](#tab-scrollbar)
-                - [Process](#process-22)
           - [Rules Tab](#rules-tab)
-            - [Rules Tab Display Elements](#rules-tab-display-elements)
-            - [Rules Tab Control/Entry Elements](#rules-tab-controlentry-elements)
-              - [Save button](#save-button-2)
-                - [Process](#process-23)
-              - [Disable All button](#disable-all-button)
-                - [Process](#process-24)
-              - [Enable All button](#enable-all-button)
-                - [Process](#process-25)
-              - [Tab Scrollbar](#tab-scrollbar-1)
-                - [Process](#process-26)
-              - [Temperature (Below)](#temperature-below)
-                - [Process](#process-27)
-              - [Temperature (Above)](#temperature-above)
-                - [Process](#process-28)
-              - [Temperature On/Off switch](#temperature-onoff-switch)
-                - [Process](#process-29)
-              - [Pressure (Below)](#pressure-below)
-                - [Process](#process-30)
-              - [Pressure (Above)](#pressure-above)
-                - [Process](#process-31)
-              - [Pressure On/Off switch](#pressure-onoff-switch)
-                - [Process](#process-32)
-              - [Humidity (Below)](#humidity-below)
-                - [Process](#process-33)
-              - [Humidity (Above)](#humidity-above)
-                - [Process](#process-34)
-              - [Humidity On/Off switch](#humidity-onoff-switch)
-                - [Process](#process-35)
-              - [Wind Speed (Below)](#wind-speed-below)
-                - [Process](#process-36)
-              - [Wind Speed (Above)](#wind-speed-above)
-                - [Process](#process-37)
-              - [Wind Speed On/Off switch](#wind-speed-onoff-switch)
-                - [Process](#process-38)
-              - [Rain (Below)](#rain-below)
-                - [Process](#process-39)
-              - [Rain (Above)](#rain-above)
-                - [Process](#process-40)
-              - [Rain On/Off switch](#rain-onoff-switch)
-                - [Process](#process-41)
           - [General Settings Tab](#general-settings-tab)
-            - [General Settings Tab Display Elements](#general-settings-tab-display-elements)
-              - [Subscription Last Action Date/Time](#subscription-last-action-datetime)
-            - [General Settings Tab Control/Entry Elements](#general-settings-tab-controlentry-elements)
-              - [Save button](#save-button-3)
-                - [Process](#process-42)
-              - [Tab Scrollbar](#tab-scrollbar-2)
-                - [Process](#process-43)
-              - [Mesh Node ID Entry](#mesh-node-id-entry)
-                - [Process](#process-44)
-              - [Name Entry](#name-entry)
-                - [Process](#process-45)
-              - [Description Entry](#description-entry)
-                - [Process](#process-46)
-              - [Subscribe Button](#subscribe-button)
-                - [Process](#process-47)
-              - [Unsubscribe Button](#unsubscribe-button)
-                - [Process](#process-48)
           - [Node Settings Tab](#node-settings-tab)
-            - [Node Settings Tab Display Elements](#node-settings-tab-display-elements)
-            - [Node Settings Tab Control/Entry Elements](#node-settings-tab-controlentry-elements)
-              - [Get Button](#get-button-1)
-                - [Process](#process-49)
-              - [Set Button](#set-button)
-                - [Process](#process-50)
-              - [Environment Sampling Seconds](#environment-sampling-seconds)
-                - [Process](#process-51)
-              - [Environment Report Minutes](#environment-report-minutes)
-                - [Process](#process-52)
-              - [Environment Report Enabled](#environment-report-enabled)
-                - [Process](#process-53)
-              - [Disable All button](#disable-all-button-1)
-                - [Process](#process-54)
-              - [Enable All button](#enable-all-button-1)
-                - [Process](#process-55)
-              - [Tab Scrollbar](#tab-scrollbar-3)
-                - [Process](#process-56)
-              - [Temperature (Below)](#temperature-below-1)
-                - [Process](#process-57)
-              - [Temperature (Above)](#temperature-above-1)
-                - [Process](#process-58)
-              - [Temperature On/Off switch](#temperature-onoff-switch-1)
-                - [Process](#process-59)
-              - [Pressure (Below)](#pressure-below-1)
-                - [Process](#process-60)
-              - [Pressure (Above)](#pressure-above-1)
-                - [Process](#process-61)
-              - [Pressure On/Off switch](#pressure-onoff-switch-1)
-                - [Process](#process-62)
-              - [Humidity (Below)](#humidity-below-1)
-                - [Process](#process-63)
-              - [Humidity (Above)](#humidity-above-1)
-                - [Process](#process-64)
-              - [Humidity On/Off switch](#humidity-onoff-switch-1)
-                - [Process](#process-65)
-              - [Wind Speed (Below)](#wind-speed-below-1)
-                - [Process](#process-66)
-              - [Wind Speed (Above)](#wind-speed-above-1)
-                - [Process](#process-67)
-              - [Wind Speed On/Off switch](#wind-speed-onoff-switch-1)
-                - [Process](#process-68)
-              - [Rain (Below)](#rain-below-1)
-                - [Process](#process-69)
-              - [Rain (Above)](#rain-above-1)
-                - [Process](#process-70)
-              - [Rain On/Off switch](#rain-onoff-switch-1)
-                - [Process](#process-71)
-      - [Processes](#processes)
+      - [Processes for received messages](#processes-for-received-messages)
+        - [Weather Report (5) received](#weather-report-5-received)
+        - [Ping Response (0) received](#ping-response-0-received)
+        - [Get Settings Response (7) received](#get-settings-response-7-received)
     - [WM-01 - Laundry Weather Monitor](#wm-01---laundry-weather-monitor)
       - [Hardware](#hardware-1)
-        - [Sensor Connections](#sensor-connections)
-          - [BME280](#bme280)
-          - [Anemometer (P/N Yuecoomg948qozmu)](#anemometer-pn-yuecoomg948qozmu)
-          - [Sparkfun Rain Gauge (P/N SEN-28867)](#sparkfun-rain-gauge-pn-sen-28867)
-        - [Flash Memory (Permanant Memory)](#flash-memory-permanant-memory)
-      - [Properties](#properties-1)
-      - [Processes](#processes-1)
-        - [Node Start](#node-start)
-          - [Steps](#steps)
-        - [Weather Sampling](#weather-sampling)
-          - [Steps](#steps-1)
-        - [Rain Detected](#rain-detected)
-          - [Steps](#steps-2)
-          - [Additional Notes](#additional-notes)
-        - [Answer Ping Request](#answer-ping-request)
-          - [Steps](#steps-3)
-        - [Weather Report](#weather-report)
-          - [Steps](#steps-4)
-        - [Handle Subscribe Request](#handle-subscribe-request)
-          - [Steps](#steps-5)
-        - [Handle Unsubscribe Request](#handle-unsubscribe-request)
-          - [Steps](#steps-6)
-        - [Handle WeatherReportRequest](#handle-weatherreportrequest)
-          - [Steps](#steps-7)
-        - [Handle GetSettings message](#handle-getsettings-message)
-          - [Steps](#steps-8)
-        - [Handle SetSettings message](#handle-setsettings-message)
-          - [Steps](#steps-9)
-  - [Messages](#messages)
-    - [Common Messages](#common-messages)
-      - [Message 0 - Ping Response](#message-0---ping-response)
-      - [Message 1 - Ping Request](#message-1---ping-request)
-      - [Message 2 - Subscribe](#message-2---subscribe)
-      - [Message 3 - Unsubscribe](#message-3---unsubscribe)
-    - [Laundry Weather Node Messages](#laundry-weather-node-messages)
-      - [Trigger Patterns](#trigger-patterns)
-      - [Message 4 - WeatherReportRequest](#message-4---weatherreportrequest)
-      - [Message 5 - WeatherReport](#message-5---weatherreport)
-      - [Message 6 - Get Settings](#message-6---get-settings)
-      - [Message 7 - Get Node Settings Response](#message-7---get-node-settings-response)
-      - [Message 8 - Set Settings](#message-8---set-settings)
+      - [Properties](#properties)
+      - [Processes](#processes)
+        - [Node start](#node-start)
+        - [Weather sampling](#weather-sampling)
+        - [Rain detected](#rain-detected)
+        - [Answer Ping Request (1)](#answer-ping-request-1)
+        - [Periodic weather report](#periodic-weather-report)
+        - [Handle Subscribe (2)](#handle-subscribe-2)
+        - [Handle Unsubscribe (3)](#handle-unsubscribe-3)
+        - [Handle Weather Report Request (4)](#handle-weather-report-request-4)
+        - [Handle Get Settings (6)](#handle-get-settings-6)
+        - [Handle Set Settings (8)](#handle-set-settings-8)
 
 # Automated Assistant Network (AAN)
 
-The Automated Assistant Network is a collection of arduino/ESP32 based nodes that communicate using the painlessMesh.  There will be a number of types of nodes.  
+The Automated Assistant Network (AAN) is a collection of Arduino/ESP32 nodes that communicate using painlessMesh. There are multiple node types. CP-01 monitors many nodes at the same time. More than one of those nodes can be type WM-01. Later node types follow the same rule: every stored value and every node screen belongs to one node, identified by its `meshNodeID`.
+
+This document specifies CP-01 and WM-01. The screen layout is in `CP-01/CP-01 Screens.bmpr` and the exported PNG mockups in `CP-01/`. There is no exported PNG for the Main Dashboard; that screen is in the Balsamiq file. Mockup sample ids, names, and the strings `WM-1` and `Assistany` are examples. The specified type token is `WM-01`. The product name is Automated Assistant Network.
+
+## Conventions
+
+- Refer to a message by its common name and type, in that form: `Ping Request (1)`. Use the same words every time.
+- `mtp`, `fni`, and `tni` are the envelope fields on every message. Settings and weather fields use the names in the tables below.
+- Units: temperature is Fahrenheit, pressure is inHg, humidity is percent, wind speed is mph, rain is inches per hour.
+- Permanent storage survives power-off. Working memory and edits that are still temporary do not.
+- A screen that lists every node updates one row. A screen opened for one node shows that node only.
+- CP-01 Rules and the WM-01 node alert settings are separate copies. Saving one leaves the other as it is.
+
+## Messages
+
+These JSON messages are exchanged with the painlessMesh library. Examples are valid JSON.
+
+### Message index
+
+| Type | Name |
+| --- | --- |
+| 0 | Ping Response (0) |
+| 1 | Ping Request (1) |
+| 2 | Subscribe (2) |
+| 3 | Unsubscribe (3) |
+| 4 | Weather Report Request (4) |
+| 5 | Weather Report (5) |
+| 6 | Get Settings (6) |
+| 7 | Get Settings Response (7) |
+| 8 | Set Settings (8) |
+
+### Envelope fields
+
+| Field | Meaning |
+| --- | --- |
+| mtp | Message type number |
+| fni | From node id. The sender's `meshNodeID` |
+| tni | To node id. The `meshNodeID` the message is sent to |
+
+### Common Messages
+
+#### Ping Response (0)
+
+Reply to Ping Request (1).
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node | The requesting node, usually CP-01 | 0 | Ping Response (0) | Tells the requester this node is reachable |
+
+```json
+{
+  "mtp": 0,
+  "fni": 1212121,
+  "tni": 3343434
+}
+```
+
+#### Ping Request (1)
+
+Asks a node to reply with Ping Response (0).
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node, usually CP-01 | The node being checked | 1 | Ping Request (1) | Reachability check |
+
+```json
+{
+  "mtp": 1,
+  "fni": 3343434,
+  "tni": 1212121
+}
+```
+
+#### Subscribe (2)
+
+Asks the target node to add `fni` to its `subscribers` list. On WM-01, subscribers receive Weather Report (5). The message has no per-report type field. There is no reply message. CP-01 records the subscription locally when it sends this message.
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node, usually CP-01 | The node to subscribe to | 2 | Subscribe (2) | Add the sender to the target's subscriber list |
+
+```json
+{
+  "mtp": 2,
+  "fni": 3343434,
+  "tni": 1212121
+}
+```
+
+#### Unsubscribe (3)
+
+Asks the target node to remove `fni` from its `subscribers` list. There is no reply message. CP-01 records the unsubscribe locally when it sends this message.
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node, usually CP-01 | The node to unsubscribe from | 3 | Unsubscribe (3) | Remove the sender from the target's subscriber list |
+
+```json
+{
+  "mtp": 3,
+  "fni": 3343434,
+  "tni": 1212121
+}
+```
+
+### WM-01 Messages
+
+#### Alert triples
+
+`temperatureAlert`, `pressureAlert`, `humidityAlert`, `windSpeedAlert`, and `rainAlert` are each a three-element array: `[below, above, enabled]`.
+
+- `below` and `above` are numbers, or `null` when that side is inactive.
+- `enabled` is `true` or `false`.
+- An enabled alert trips when the value is less than or equal to `below`, or greater than or equal to `above`.
+- A `null` bound does not trip. `enabled: false` does not trip.
+
+```
+[35.0, null, true]   trips when the value is <= 35.0
+[null, 100.0, true]  trips when the value is >= 100.0
+[25.0, 50.0, true]   trips when the value is <= 25.0 or >= 50.0
+[25.0, 50.0, false]  does not trip
+```
+
+CP-01 Rules and WM-01 node settings both use this shape. They are stored in different places and can hold different values.
+
+#### Weather Report Request (4)
+
+Asks WM-01 to reply with Weather Report (5). WM-01 answers this request even when `environmentReportEnabled` is false.
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node, usually CP-01 | WM-01 | 4 | Weather Report Request (4) | Request the current weather measurements |
+
+```json
+{
+  "mtp": 4,
+  "fni": 3343434,
+  "tni": 1212121
+}
+```
+
+#### Weather Report (5)
+
+Sends the current measurements. It does not include which alert tripped. CP-01 decides dashboard alert rows by comparing these measurements with that node's Rules.
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| WM-01 | A subscriber, or the node that sent Weather Report Request (4) | 5 | Weather Report (5) | Current weather measurements |
+
+```json
+{
+  "mtp": 5,
+  "fni": 1212121,
+  "tni": 3343434,
+  "temperature": 33.0,
+  "pressure": 23.0,
+  "humidity": 10,
+  "windSpeed": 3.0,
+  "rainInchesPH": 4.0
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| temperature | Fahrenheit |
+| pressure | inHg |
+| humidity | Percent relative humidity |
+| windSpeed | mph |
+| rainInchesPH | Inches per hour |
+
+#### Get Settings (6)
+
+Asks WM-01 to reply with Get Settings Response (7).
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node, usually CP-01 | WM-01 | 6 | Get Settings (6) | Request the node's current settings |
+
+```json
+{
+  "mtp": 6,
+  "fni": 3343434,
+  "tni": 1212121
+}
+```
+
+#### Get Settings Response (7)
+
+The WM-01 schedule and alert settings. `subscribers` and the live sensor readings are omitted.
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| WM-01 | The node that sent Get Settings (6) | 7 | Get Settings Response (7) | Current node settings |
+
+```json
+{
+  "mtp": 7,
+  "fni": 1212121,
+  "tni": 3343434,
+  "environmentSamplingIntervalSeconds": 15,
+  "environmentReportIntervalMinutes": 5,
+  "environmentReportEnabled": true,
+  "temperatureAlert": [35.0, null, true],
+  "pressureAlert": [35.0, 70.0, true],
+  "humidityAlert": [null, 80.0, false],
+  "windSpeedAlert": [null, 10.0, true],
+  "rainAlert": [null, 1.0, true]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| environmentSamplingIntervalSeconds | Seconds between sensor samples |
+| environmentReportIntervalMinutes | Minutes between periodic Weather Report (5) messages |
+| environmentReportEnabled | When true, WM-01 publishes the periodic Weather Report (5) and a Weather Report (5) when one of its own alerts newly trips. Weather Report Request (4) is answered either way |
+| temperatureAlert | Fahrenheit `[below, above, enabled]` |
+| pressureAlert | inHg `[below, above, enabled]` |
+| humidityAlert | Percent `[below, above, enabled]` |
+| windSpeedAlert | mph `[below, above, enabled]` |
+| rainAlert | Inches per hour `[below, above, enabled]` |
+
+#### Set Settings (8)
+
+Replaces the WM-01 schedule and alert settings. `subscribers` and the live sensor readings stay as they are.
+
+| From | To | Type | Name | Description |
+| --- | --- | --- | --- | --- |
+| Any node, usually CP-01 | WM-01 | 8 | Set Settings (8) | Replace the node's schedule and alert settings |
+
+```json
+{
+  "mtp": 8,
+  "fni": 3343434,
+  "tni": 1212121,
+  "environmentSamplingIntervalSeconds": 15,
+  "environmentReportIntervalMinutes": 5,
+  "environmentReportEnabled": true,
+  "temperatureAlert": [35.0, null, true],
+  "pressureAlert": [35.0, 70.0, true],
+  "humidityAlert": [null, 80.0, false],
+  "windSpeedAlert": [null, 10.0, true],
+  "rainAlert": [null, 1.0, true]
+}
+```
+
+The fields are the same as Get Settings Response (7).
 
 ## Node Types
 
 ### CP-01 - Control Panel Version 1
 
-This node allows the user to monitor and control AAN nodes.  The user interacts with a touchscreen to monitor and control the other nodes.  The screens are written using LVGL.  There are general screens and screens specific to node types.   See the .bmpr and screen mockup images for details of the screens.
+CP-01 lets a person monitor and control AAN nodes from a touchscreen. The screens use LVGL. General screens apply to the panel. The WM-01 Node Screen applies to one WM-01 node. See `CP-01/CP-01 Screens.bmpr` and the PNG mockups for layout. Balsamiq controls are a guide; use the LVGL control that matches the behavior described here. Static labels and icons are shown in the mockups and are not repeated except where a process depends on them.
 
-Node Type: CP-01
+Node type: CP-01
 
 #### Hardware
 
-ELECROW ESP32 Display 800×480, 7" HMI Advanced ESP32 IPS Touch Display.  
+ELECROW ESP32 Display 800×480, 7 inch HMI Advanced ESP32 IPS Touch Display. This is the more advanced model than the display used in the AAN-Control-Panel project.
 
-This is the more advanced model than that used in ANN-Control-Panel.
+##### Real Time Clock (RTC)
 
-###### Real Time Clock (RTC)
+This display has a real time clock. CP-01 uses it for the current date and time. The General Settings screen can set it. The clock survives power-off.
 
-This version of the display has Real Time Clock that should be used to store/retrieve the date/time.  The CP-01 General Settings screen allows the user to update the date and/or time.
+##### Permanent storage
 
-###### Permanant Storage
+This display has a 32GB flash card. That card is the CP-01 flash drive. `CP-01-Settings.json` is stored on it. The file holds the latest data for every monitored node so the data is still there after CP-01 is turned off and on.
 
-This display has a 32GB flash card.  This should be used for permanant storage.  
+#### Stored data
 
-#### Properties
+`alertAudio` is a panel setting. Everything else is stored per node. CP-01 can store many nodes, including many nodes whose `type` is `WM-01`.
 
-List the properties that CP-01 needs to maintain.  Some properties should be stored in permananent storage so they can be retrieved later.  
+| Name | Scope | Permanent | Description | Default |
+| --- | --- | --- | --- | --- |
+| alertAudio | Panel | true | Sound the buzzer when a new alert row is added | true |
+| meshNodeID | Node | true | Id of the monitored node. This is the value matched to `fni` | Required when the row is saved |
+| name | Node | true | Display name | New Node |
+| description | Node | true | Display description | New Node |
+| type | Node | true | Node type. The specified value is `WM-01` | Empty until selected |
+| subscribed | Node | true | True after CP-01 has sent Subscribe (2) and has not since sent Unsubscribe (3) | false |
+| lastSubscriptionAction | Node | true | `Subscribed` or `Unsubscribed` | Empty |
+| lastSubscriptionAt | Node | true | Local time of that send | Empty |
+| lastMessageAt | Node | true | Local time of the last Ping Response (0), Weather Report (5), or Get Settings Response (7) from this node | Empty |
+| rules | Node | true | CP-01 alert triples for this node. Used only to build this node's alert rows and health color | WM-01 default triples when the type is set to WM-01 |
+| weather | Node | true | Last Weather Report (5) measurements and the time that report was received | Empty |
+| alerts | Node | true | Alert rows for this node, newest first | [] |
+| nodeSettings | Node | true | Last Get Settings Response (7) or last Set Settings (8) for this node, plus the time it was stored | Empty |
 
-##### alertAudio
+A new WM-01 node's Rules start as a copy of the WM-01 default triples: `temperatureAlert [35.0, null, true]`, `pressureAlert [35.0, 70.0, true]`, `humidityAlert [null, 80.0, false]`, `windSpeedAlert [null, 10.0, true]`, `rainAlert [null, 1.0, true]`. After that, Rules and the node's own settings change only through their own screens.
 
-Permanant: true
-Default: true
-This property is a boolean that specifies if the buzzer should be sounded when an alert occurs.  
+Timestamps are local RTC time, stored with enough precision to compare with the clock, and shown on screen as `M/D/YYYY h:MM AM`.
+
+Example shape:
+
+```json
+{
+  "alertAudio": true,
+  "nodes": [
+    {
+      "meshNodeID": 34848484,
+      "name": "Laundry Weather Monitor",
+      "description": "Weather monitor near the clothes line",
+      "type": "WM-01",
+      "subscribed": true,
+      "lastSubscriptionAction": "Subscribed",
+      "lastSubscriptionAt": "2026-12-13T16:00:00",
+      "lastMessageAt": "2026-12-17T09:30:00",
+      "rules": {
+        "temperatureAlert": [35.0, null, true],
+        "pressureAlert": [35.0, 70.0, true],
+        "humidityAlert": [null, 80.0, false],
+        "windSpeedAlert": [null, 10.0, true],
+        "rainAlert": [null, 1.0, true]
+      },
+      "weather": {
+        "receivedAt": "2026-12-17T09:30:00",
+        "temperature": 95.5,
+        "pressure": 29.9,
+        "humidity": 33,
+        "windSpeed": 4.5,
+        "rainInchesPH": 0
+      },
+      "alerts": [
+        {
+          "dateTime": "2026-12-18T09:30:00",
+          "name": "Temperature",
+          "value": "95.0 degrees",
+          "description": "Upper Threshold Exceeded"
+        }
+      ],
+      "nodeSettings": {
+        "storedAt": "2026-12-17T09:30:00",
+        "environmentSamplingIntervalSeconds": 15,
+        "environmentReportIntervalMinutes": 5,
+        "environmentReportEnabled": true,
+        "temperatureAlert": [35.0, null, true],
+        "pressureAlert": [35.0, 70.0, true],
+        "humidityAlert": [null, 80.0, false],
+        "windSpeedAlert": [null, 10.0, true],
+        "rainAlert": [null, 1.0, true]
+      }
+    }
+  ]
+}
+```
+
+##### Health color
+
+Each node has one color, from its own stored data:
+
+1. Yellow, when `lastMessageAt` is empty or more than 15 minutes before the RTC time. Yellow wins over Red and Green.
+2. Red, when the latest stored weather trips any enabled Rule on that node.
+3. Green otherwise. A recent Ping Response (0) with no weather yet is Green.
+
+CP-01 recalculates this every minute and whenever that node's record changes.
+
+##### When the file is written
+
+Write `CP-01-Settings.json` after every change to saved data:
+
+- Ping Response (0), Weather Report (5), or Get Settings Response (7) updates that node's record, then the file is written.
+- Set Settings (8) updates that node's `nodeSettings` to the payload just sent, then the file is written.
+- Nodes Save, Rules Save, WM-01 General Settings Save, delete, Subscribe (2), Unsubscribe (3), and the mute control write the file.
+
+Edits still marked temporary, waiting for Save or Set, are kept in working memory only. They are gone after power-off.
+
+#### Startup
+
+Run this before the Main Dashboard is shown:
+
+1. Read the RTC.
+2. Read `CP-01-Settings.json` from the flash card into working memory.
+3. If the file is missing, create it with `alertAudio` true and `nodes` empty, then load that file.
+4. Calculate each node's health color from the loaded record.
+5. Show the Main Dashboard from those records.
+
+Opening a WM-01 Node Screen later uses the loaded record for that node. Gauges, alert rows, Rules, the last-message time, and Node Settings are the stored values. The user does not need a new message before the last data is visible.
+
+#### Associating messages with a node
+
+An inbound message belongs to the node record whose saved `meshNodeID` equals `fni`.
+
+- Ping Response (0), Weather Report (5), and Get Settings Response (7) update that record only.
+- If `fni` matches no saved `meshNodeID`, CP-01 ignores the message. It does not create a node and it does not change a screen.
+- An unsaved edit to a mesh node id does not change the id used for matching. Matching uses the last saved `meshNodeID`. After that edit is saved, later messages match the new id. Messages that still carry the old id no longer match this record.
+
+Outbound controls set `tni` to the saved `meshNodeID` of the row or screen the control belongs to. This covers the Main Dashboard Ping button, the WM-01 Node Screen Ping button, Dashboard Get, Subscribe (2), Unsubscribe (3), Get Settings (6), and Set Settings (8). `fni` on those messages is this CP-01 node's painlessMesh id.
+
+Screens that list every node (Main Dashboard table, health pie, Nodes tab) update the matching row and the pie counts. A WM-01 Node Screen is bound to the record opened with View. Its header, Dashboard, Rules, General Settings, and Node Settings show that record. A message for a different node does not change the open screen. That other node's record is updated, and it appears when that node is opened.
+
+```mermaid
+flowchart LR
+  inbound[Inbound_message] --> match[Match_fni_to_saved_meshNodeID]
+  match --> record[That_node_record]
+  record --> file[CP01_Settings_json]
+  record --> allNodes[Main_Dashboard_row_and_pie]
+  record --> oneNode[Refresh_WM01_screen_only_when_it_is_bound_to_this_record]
+```
 
 #### Screens
 
-The following screens provide the user the ability to monitor and manage ANN nodes.  The attached Balsamiq model provides a general design for the interface.  Balsamiq models provide a high level somewhat abstract design. For instance, the LVGL vs the specified Balsamiq controls are not the same in a number of cases.  Also, coloring and formatting is either not specified or very basic at best.  So, you'll need to determine how best to implement using the  appropriate LVGL elements.  See the individual screen descriptions for additional details on each screen's elements and processing.   The additional details may also change how the elements are shown and/or used.
+##### CP-01 Main Dashboard
 
-The display and control/entry elements are specified for each screen.  The display elements describe what is shown on the screen and the source of the related data.  The Control/Entry elements describe processes initiated when controls are used and/or data is entered.  Static text/images are not described in detail in these sections.
+Source: `CP-01/CP-01 Screens.bmpr`.
 
-##### CP-01- Main Dashboard
+The table lists every monitored node. The pie chart counts those same nodes by health color.
 
-###### Display Elements
+###### Main Dashboard display elements
 
-####### Date/Time
-Location: Upper Right Corner
-This displays the current date and time that can be retrieved using the RTC.  The time displayed should be updated every minute.
+**Date/Time.** Upper right. Current RTC date and time. Refresh every minute.
 
-####### Node Health Pie Chart
-Location: Center Upper Screen
-This Pie chart provides an overview of the status of the nodes.  3 colors should be used as follows:
+**Node Health Pie Chart.** Center, upper screen. One slice each for Green, Red, and Yellow, using the health color rules. Show the count of nodes in each slice.
 
-* Green - Node is Good
-* Red - Node has an alert
-* Yellow - No message has been received from the node within the last 15 minutes
+**Nodes Table.** Scrollable. One row per stored node. Columns:
 
-The number of nodes for each stauts should be shown within the appropriate slice.
+- Status: the node's health color
+- Name
+- Description
+- Last message: `lastMessageAt`
+- Subscribed: checked when `subscribed` is true. This column is display-only. The same rules as the Nodes tab apply
+- Actions: View and Ping
 
-####### Nodes Table
-The nodes table is a scrollable table that lists the monitored nodes.  Each line shows:
+Status and last-message time refresh when that row's record changes, and health color also refreshes on the one-minute check. Columns that show the Balsamiq sort icon can be sorted ascending or descending.
 
-* Status
-* Name of the node
-* The description of the node
-* Last Date/Time that a message was received
-* Subscribed
-  * Follow the rules for showing Subscribed described in the General Settings - Nodes Screen.
-* Actions (specified in Control/Entry Elements)
+###### Main Dashboard controls
 
-The Status and Last Date/Time should be updated automatically whenever it changes.
+**Home Button.** Upper left, house icon.
 
-Nodes table columns that can be sorted are noted with Balsamiq sort image/icons.  If one exists it means that the rows can be sorted ascending or descending.
+Process, click: open the CP-01 Main Dashboard.
 
-###### Control/Entry Elements
+**Mute/Unmute Alerts Button.** Upper right, below the date/time. The buzzer sounds when a new alert row is added and `alertAudio` is true.
 
-####### Home Button
-Location: Upper left corner
-This is the icon that looks like a little house.
-Takes the user directly to the Dashboard
+- When `alertAudio` is true, the button label is `Mute Alerts`.
+- When `alertAudio` is false, the button label is `Unmute Alerts`.
 
-######## Process
-Event: Click
+Process, click:
 
-1. Go to the CP-01- Main Dashboard screen
+1. Reverse `alertAudio`.
+2. Update the button label.
+3. Write `CP-01-Settings.json`.
 
-####### Mute/Unmute Alerts Button
-Location: Upper right below Date/Time
-Mutes or Unmutes the buzzer.  The buzzer is used to notify the user when an alert has occurred.  Muting it stops the buzzer from being buzed.  Unmuting turns buzzing on for alerts.
+**Settings Button.** Upper right, below the mute button.
 
-If alertAudio = true then "Unmute Alerts" should be shown
-If alertAudio = false then "Mute Alerts" should be shown
+Process, click: open CP-01 General Settings.
 
-######## Process
-Event: Click
+**Nodes View Button.** In the row, to the left of Ping.
 
-1. Reverse the boolean value of alertAudio
-2. Update dependent elements
+Process, click: when the row's `type` is `WM-01`, open the WM-01 Node Screen bound to that row's record, on the Dashboard tab. The screen shows that record only.
 
-####### Settings Button
-Location: Upper right below Mute/Unmute Alerts Button
-Used to take the user to the **CP-01 General Settings** screen
+**Nodes Ping Button.** In the row, to the right of View.
 
-######## Process
-Event: Click
+Process, click:
 
-1. Go to the **GP-01 General Settings** screen
+1. Send Ping Request (1) with `tni` set to that row's saved `meshNodeID`.
+2. The node replies with Ping Response (0). The received-message process then updates that row's `lastMessageAt`.
 
-####### Nodes - View Button  
-Location: Nodes table far right to the left of the Ping button  
-Used to take the user to the associaed node's dashboard screen.  The type determines the types of screen to go to.  
+**Nodes Scrollbar.** Right side of the table.
 
-e.g.  If the type is WM-01 then the user should be taken to the WM-01 Dashboard (Dashboard tab)
+Process, drag or scroll: scroll the table.
 
-######## Process
-Event: Click
+##### CP-01 General Settings
 
-1. Go to the appropriate node dashboard screen
+Sources: `CP-01/CP-01 General Settings - General Tab.png` and `CP-01/CP-01 General Settings - Nodes Tab.png`.
 
-####### Nodes - Ping Button
-Location: Nodes table far right to the right of the View button
-Used to determine if the node is accessible by sending a ping to the associaed node
+This screen has a General tab and a Nodes tab. The header is shared.
 
-######## Process
-Event: Click
+###### Shared display elements
 
-1. Send a Ping Request message (1) to the associaed node
+**General Settings Date/Time.** Upper right. Current RTC date and time. Refresh every minute.
 
-Note: The node should respond with a Ping response thereby updating the Last Message Date/Time.
+###### Shared controls
 
-####### Nodes - Scrollbar
-Location: Nodes table far right
-Used to scroll the nodes in the table
+**General Settings Home Button.** Upper left, house icon.
 
-######## Process
-Event: Click/click and drag or scroll
+Process, click: open the CP-01 Main Dashboard.
 
-##### CP-01- General Settings Screen
+**General Settings Tab Headers.** `General` and `Nodes`.
 
-This screen updates the general settings for CP-01. It contains a tab control that holds multiple tabs.  The common display and control elements are described first. Then, the display and control elements are described for each tab.
-
-###### Common Display Elements
-
-####### Date/Time
-Location: Upper Right Corner
-This displays the current date and time that can be retrieved using the RTC.  The time displayed should be updated every minute.
-
-###### Common Control/Entry Elements
-
-####### Home Button
-Location: Upper left corner
-This is the icon that looks like a little house.
-Takes the user directly to the Dashboard
-
-######## Process
-Event: Click
-
-1. Go to the CP-01- Main Dashboard screen
-
-####### Tab headers
-Each tab has it's own name (e.g. General, Nodes).  Selecting one of these takes the user to that tab.
-
-######## Process
-Event: Click on a tab header
-
-1. Go to the appropriate General Settings tab
+Process, click: show that tab.
 
 ###### General Tab
 
-####### General Tab - Display Elements
+**Mesh Node ID.** First line of the entry area. Read-only. This CP-01 node's id from painlessMesh. Example: `3232321`.
 
-######## Mesh Node ID  
-Location: Main entry area, 1st entry line  
-This shows the CP-01's meshNodeID (e.g. 3232321).  Use the painlessMesh library to retrieve the meshNodeID for this value.
+**Date Entry Field.** Second line. Text entry plus a button that opens a calendar. The initial value is the RTC date. This is the date written to the RTC when Save is clicked.
 
-####### General Tab - Control/Entry Elements
+Process, entry or calendar selection: remember the date temporarily. The RTC changes when Save is clicked.
 
-######## Date Entry Field
-Location: Main entry area, 2nd entry line
-This field allows the user to enter and/or select the date.  So there should be an entry area and a button that allows the user to pull up a calendar from which the date could be selected.  This is the date that will be used to set the RTC time when Save is hit.
+**Time Entry Field.** Third line. Use an LVGL time control. The initial value is the RTC time. This is the time written to the RTC when Save is clicked.
 
-The date initially shown is the current RTC date.
+Process, entry or selection: remember the time temporarily. The RTC changes when Save is clicked.
 
-######### Process
-Event: Text Entry or date selection
+**General Tab Save Button.** Upper right of the entry area.
 
-1. Changes to the date are temporarily remembered.
+Process, click: write the temporary date and time to the RTC.
 
-   1.1.  NOTE:  The RTC will only be updated when Save is clicked.
-
-######## Time Entry Field
-Location: Main entry area, 3rd entry line
-This field allows the user to enter and/or select the time.  The appropriate LVGL time entry controls should be used for this control. This is the date that will be used to set the RTC time when Save is hit.
-
-The time initially shown is the current RTC time.
-
-######### Process
-Event: Text Entry or time selection
-
-1. Changes to the time are temporarily remembered.
-
-   1.1.  NOTE:  The RTC will only be updated when Save is clicked.
-
-######## Save Button
-Location: Main entry area, upper right
-This allows the user to save changes to the date and time.
-
-######### Process
-Event: Click
-
-1. The RTC is updated with the new Date and Time
-
-Changes to the time are temporarily remembered.
-
-######## Scrollbar  
-Location: Main entry area to the right  
-Used to scroll the main entry area.  This being put in to standardize entry type screens as well as prepare of additional settings.
-
-######### Process
-Event: Click/click and drag or scroll
+**General Tab Scrollbar.** Right side of the entry area. Scrolls the entry area so later settings can be added.
 
 ###### Nodes Tab
 
-####### Nodes Tab - Display Elements
+**Nodes Count.** In parentheses after the `Nodes` label. The number of node records.
 
-######## Nodes Count
-Location: In parentheses to the right of the Nodes label
-This is a count of the number of nodes monitored/managed.
+**Nodes Table.** The main content. Columns:
 
-####### Nodes Tab - Combination Display Elements and Control/Entry Elements
+1. Mesh Node ID. Editable numeric string. The on-screen keyboard allows digits only.
+2. Name. Editable string. The on-screen keyboard is shown for editing.
+3. Description. Editable string. The on-screen keyboard is shown for editing.
+4. Type. Dropdown. The only specified choice is `WM-01`. The `SD-01` rows in the mockup are sample art and are not a node type and are not a dropdown choice.
+5. Subscribed. Display-only checkbox. Checked when this record's `subscribed` is true, which means the last subscription message CP-01 sent for this node was Subscribe (2). Unchecked when that message was Unsubscribe (3) or none has been sent. Saving this table does not send Subscribe (2) or Unsubscribe (3). Those messages are sent from the WM-01 General Settings tab.
+6. Actions. Delete, described below.
 
-######## Nodes Table
-Location: Below the Nodes label.  It is the main content of this tab
-This is for both display and editing.  Lists the following columns:
+The Mesh Node ID, Name, and Description cells in this table and the fields on the WM-01 General Settings tab edit the same record. The header on the WM-01 Node Screen shows the saved `meshNodeID`, name, and type.
 
-1. Mesh Node ID (number string/editable):  The meshNodeID of the associated node.
-2. Name (string/editable): Name of the node
-3. Description (string/editable): A description of the node
-4. Type (selectable):  Dropdown combobox that shows/edits the type of the node.  At this point there is only the WM-01 type.  In the future there will be other types.
-5. Subscribed
+Sortable columns are the ones with a Balsamiq sort icon.
 
-   5.1.  If the last message related to subscription was a subscribe, show a check in the checkbox
-    5.2.  If the last message related to subscription was an unsubscribe, show an empty checkbox
-   The system needs to remember the last type of subscription message sent to this node.
-6. Actions
+Process, user edits a cell:
 
-   6.1 Described in the Controls section
+1. Keep the change temporarily.
+2. Enable the Nodes Save button.
+3. Incoming messages still match the saved `meshNodeID` until Save.
 
-Editable means the user can put focus on the cell and start editing.  For the following fields:
+**Nodes Save Button.** Upper right of the tab, above Add. Enabled when the table has temporary changes. Otherwise disabled.
 
-* Mesh Node ID
-* Name
-* Description
+Process, click:
 
-a keyboard should be displayed that allows editing.  Mesh Node ID should only contain numbers.  
+1. Write the temporary table changes into the node records.
+2. When a row's type is set to `WM-01` and that record does not yet have Rules, store the default WM-01 Rules triples.
+3. Write `CP-01-Settings.json`.
+4. Disable the Nodes Save button.
 
-Selectable controls:
+**Delete Button.** One per row, at the far right.
 
-* Type - a dropdown combobox
+Process, click:
 
-######### Process
-Event: User makes changes
+1. Ask the user to confirm with a popup.
+2. When the user confirms:
+   1. If `subscribed` is true, send Unsubscribe (3) with `tni` set to that record's saved `meshNodeID`.
+   2. Remove that node's record, including Rules, weather, alert rows, and node settings.
+   3. Write `CP-01-Settings.json`.
+   4. The node disappears from every list, and CP-01 no longer keeps alerts for it.
 
-1. The changes are temporarily saved
-2. Enable the Save button
+**Add Button.** Above the table, on the right.
 
-Nodes table columns that can be sorted are noted with Balsamiq sort image/icons.  If one exists it means that the rows can be sorted ascending or descending.
+Process, click: append a row and enable Nodes Save. Defaults:
 
-####### Nodes Tab - Control/Entry Elements
+1. Mesh Node ID: `##########`
+2. Name: `New Node`
+3. Description: `New Node`
+4. Type: empty
+5. Subscribed: unchecked
 
-######## Save Button
-Location: Upper right of tab content above the Add button
-The button is enabled if any changes are made to any values in the Nodes table.  Otherwise it is disabled.  When pressed it saves the updated nodes information.
+**Nodes Tab Scrollbar.** Right side of the table.
 
-######### Process
-Event: Click
-
-1. Save the changes made in the Nodes table to permanant storage
-2. Disable the Save button
-
-######## Delete Button 
-Location: One for each row in the Nodes table far right
-The button allows the user to delete the node so that it is no longer monitored.
-
-######### Process
-Event: Click
-
-1. With some kind of popup confirm the user really wants to delete the node.
-2. If the user confirms they want to delete
-
-   2.1. Delete the node
-      2.1.1 It should not be visible in the nodes list and no alerts should be handled for it
-      2.1.2 Anything related to the node should be removed
-
-######## Add Button 
-Location: Located above the Nodes table to the right
-The button allows the user to add a new node with default values to the Nodes table.
-
-######### Process
-Event: Click
-
-1. Add a row below the last row in the Nodes table.
-
-   1.1. Default values
-      1.1.1. Mesh Node ID:  ##########
-      1.1.2. Name: New Node
-      1.1.2. Description: New Node
-      1.1.3. Type:  Blank/not-selected
-      1.1.4. Subscribed: Not checked
-
-######## Nodes - Scrollbar
-Location: Nodes table Scrollbar far right
-Used to scroll the nodes in the table
-
-######### Process
-Event: Click/click and drag or scroll
-
-1. Scroll the nodes in the table
+Process, drag or scroll: scroll the rows.
 
 ##### WM-01 Node Screen
 
-This is the screen for the WM-01 type.  This screen has a common header with a tab control containing a number of tabs.  The Dashboard tab is the default view shown when going to a node of this type.  The header display and control elements will be described and then the different tab display and control elements will be described.
+Sources:
 
-###### Header Display Elements
+- `CP-01/WM-01 Dashboard Tab.png`
+- `CP-01/WM-01 Rules Tab.png`
+- `CP-01/WM-01 General Settings Tab.png`
+- `CP-01/WM-01 Node Settings (1) Tab.png`
+- `CP-01/WM-01 Node Settings (2) Tab.png`
 
-These are the display elements at the top of the screen and are the same for all tabs.
+The screen is bound to one node record, the record opened with View. Every value on every tab is that record's value. The default tab is Dashboard.
 
-####### Date/Time
-Location: Upper Right Corner, line 1
-This displays the current date and time that can be retrieved using the RTC.  The time displayed should be updated every minute.
+The mockup header can show a different id in the title than in the Mesh Node ID field. Those drawings are sample data. On the device, the header shows the saved `meshNodeID`, name, and type of the bound record.
 
-####### Alert Status (Colored square Green, Red, or Yellow)
-Location: Upper Left 2nd line to the left of the meshNodeID of the node (in parenthesis)
-This displays the latest status color (in a box) for the node.  
+###### Header display elements
 
-####### meshNodeID (e.g. 34848484)
-Location: Upper Left 2nd line to the right of the Alert Status
-This displays the node's meshNodeID of the current node. The meshNodeID is pulled from the local config/memory node info.
+**Header Date/Time.** Upper right, first line. RTC date and time. Refresh every minute.
 
-####### Last Message Receiveed Date and Time  
-Location: Upper Left 3rd line  
-This displays the date and time of the last message received from the node.  This should be updated every minute.
+**Alert Status.** Upper left, second line, a colored square. The bound node's health color: Green, Red, or Yellow.
 
-###### Header Control/Entry Elements
+**Header Identity.** To the right of the status square. Shows the saved `meshNodeID`, the node name, and the type `WM-01`. Example: `(34848484) Laundry Weather Monitor (WM-01)`.
 
-These are the control/entry elements at the top of the screen and are the same for all tabs.
+**Last Message Received.** Third line. The bound node's `lastMessageAt`. Refresh the health color and this line on the one-minute check, and immediately when a message is stored for this node.
 
-####### Home Button  
-Location: Upper left corner  
-This is the icon that looks like a little house.  
-Takes the user directly to the CP-01 Dashboard screen.
+###### Header controls
 
-######## Process
-Event: Click
+**Node Screen Home Button.** Upper left, house icon.
 
-1. Go to the CP-01- Main Dashboard screen
+Process, click: open the CP-01 Main Dashboard.
 
-####### Nodes - Ping Button  
-Location: 3rd line far right  
-Used to determine if the node is accessible by sending a ping to the associaed node.
+**Node Screen Ping Button.** Third line, far right. Label `Ping`.
 
-######## Process
-Event: Click
+Process, click:
 
-1. Send a Ping Request message (1) to the associaed node
+1. Send Ping Request (1) with `tni` set to the bound record's saved `meshNodeID`.
+2. The node replies with Ping Response (0), which updates this record's `lastMessageAt` and this header when this screen is still bound to that record.
 
-Note: The node should respond with a Ping response thereby updating the Last Message Date/Time.
+**Node Screen Tab Headers.** `Dashboard`, `Rules`, `General Settings`, `Node Settings`.
 
-####### Tab headers
-Each tab has it's own name (e.g. Dashboard, Rules, General Settings, Node Settings).  Selecting one of these takes the user to that tab.
-
-######## Process
-Event: Click on a tab header
-
-1. Go to the appropriate General Settings tab
+Process, click: show that tab for the bound node.
 
 ###### Dashboard Tab
 
-####### Dashboard Tab - Display Elements
+**Alerts Table.** Under the `Alerts` label. Rows are this node's `alerts`, newest first. Columns: Date/Time, Name, Value, Description. The table scrolls.
 
-######## Alerts Table  
-Location: In tab area under the Alerts label  
-This displays a table for all alerts for the node.  It shows the following fields:
+**Last Weather Update Received.** Under the alerts table. This node's `weather.receivedAt`.
 
-* Date/Time
-* Name of the alert
-* Alert value
-* Description of the alert
+**Temperature.** First gauge. An arc gauge with the Fahrenheit value in the center. Source: `weather.temperature`.
 
-######## Last Weather Update Received 
-Location: The Tab area under the Alerts table
-This displays the last date and time a Weather update was received.  This value is stored by the CP-01 node whenever it receives a weather message.  
+**Pressure.** Second gauge. An arc gauge with the inHg value in the center. Source: `weather.pressure`. The mockup text `inH` is sample art; the unit is inHg.
 
-######## Temperature 
-Location: Last Weather Update Section - position 1
-This displays the temperature received in the last weather message.   The view should look like some kind of range as well as the actual temperature number in Farenheit.  Pick the best LVGL option for displaying a temperature.  
+**Humidity.** Third gauge. An arc gauge with the percent value in the center. Source: `weather.humidity`.
 
-This value should be updated every time the weather values have been updated for the associated node.
+**Wind Speed.** Fourth gauge. An arc gauge with the mph value in the center. Source: `weather.windSpeed`.
 
-######## Pressure 
-Location: Last Weather Update Section - position 2
-This displays the pressure received in the last weather message.   The view should look like some kind of range as well as the actual pressure number in inHG.  Pick the best LVGL option for displaying a pressure.  
+**Rain.** Fifth gauge. An arc gauge with the inches-per-hour value in the center. Source: `weather.rainInchesPH`.
 
-This value should be updated every time the weather values have been updated for the associated node.
+Each gauge refreshes when this node's weather record changes.
 
-######## Humidity 
-Location: Last Weather Update Section - position 3
-This displays the humidity received in the last weather message.   The view should look like some kind of range as well as the actual pressure number in percentage.  Pick the best LVGL option for displaying humidity percentage. pressure.  
+**Dashboard Get Button.** Same line as Last Weather Update Received, far right.
 
-This value should be updated every time the weather values have been updated for the associated node.
+Process, click:
 
-######## Wind Speed 
-Location: Last Weather Update Section - position 4
-This displays the wind speed received in the last weather message.   The view should look like some kind of range as well as the actual wind speed number in MPH.  Pick the best LVGL option for displaying wind speed MPH. pressure.  
+1. Send Weather Report Request (4) with `tni` set to the bound record's saved `meshNodeID`.
+2. The node replies with Weather Report (5). The received-message process stores it on that node and refreshes this tab when the screen is still bound to that node.
 
-This value should be updated every time the weather values have been updated for the associated node.
+**Alerts Scrollbar.** Right side of the alerts table.
 
-######## Rain 
-Location: Last Weather Update Section - position 5
-This displays the rain received in the last weather message.   The view should look like some kind of range as well as the actual rain number in inches per hour.  Pick the best LVGL option for displaying rain in inches per hours. 
+Process, drag or scroll: scroll the alert rows.
 
-This value should be updated every time the weather values have been updated for the associated node.
-
-####### Dashboard Tab - Control/Entry Elements
-
-######## Get Button
-Location: Same line as Last Weather Update Received to the far right
-Used to ask the node to send the weather report.  The response message from the node will force the weather figures to update.
-
-######### Process
-Event: Click
-
-1. Send a WeatherReportRequest message (4) to the associated node.
-
-Note: The node should send a WeatherReport message (5) thereby providing the latesty weather information.
-
-######## Alerts Scrollbar
-Location: To the right of the Alerts table
-Used to scroll the entires in the Alerts table.  
-
-######### Process
-Event: Click/click and drag or scroll the Alerts table entries
-
-######## Tab Scrollbar
-Location: To the right
-Used to scroll the entire tab content area.  This being put in to standardize entry type screens as well as prepare of additional settings.
-
-######### Process
-Event: Click/click and drag or scroll the tab content area
-
+**Dashboard Tab Scrollbar.** Right side of the tab. Scrolls the tab contents.
 
 ###### Rules Tab
 
-####### Rules Tab Display Elements
+The values are the bound node's `rules` in `CP-01-Settings.json`. Editing this tab does not send Set Settings (8) and does not change `nodeSettings`.
 
-The rules tab displays data related to the rules used to determine if/when alerts should activate. The data is displayed in the entry elements.
+**Rules Save Button.** Upper right. Enabled when there are temporary changes.
 
-####### Rules Tab Control/Entry Elements
+Process, click:
 
-The rules tab displays data related to the rules used to determine if/when alerts should activate.  The data is pulled from the rules stored in permanant store for the associated node.
+1. Store the temporary Rules on this node record.
+2. Recalculate this node's health color from the stored weather and the new Rules.
+3. Write `CP-01-Settings.json`.
+4. Disable the Rules Save button.
 
-######## Save button
-Location: Upper right of tab content area
-If enabled saves any changes to permanant storage.
+**Rules Disable All Button.** On the line under the Below / Above headings, left of Enable All.
 
-######### Process
-Event: Click
+Process, click:
 
-1. All values are permanantly stored
-2. Save button is disabled
-3. Alert state is changed as needed
+1. Set every Rule `enabled` flag to false in the temporary values.
+2. Enable the Rules Save button.
 
-######## Disable All button
-Location: Line below the "Below" "Above" column labels/to the right
-Turns off/disables all On/Off switches
+**Rules Enable All Button.** To the right of Disable All.
 
-######### Process
-Event: Click
+Process, click:
 
-1. All Enabled On/Off switches are turned off/disabled
-2. State is stored temporarily
-3. Save button is enabled
+1. Set every Rule `enabled` flag to true in the temporary values.
+2. Enable the Rules Save button.
 
-######## Enable All button
-Location: Line below the "Below" "Above" column labels/to the right of the "Disable All" button
-Turns on/enables all On/Off switches
+**Rules Tab Scrollbar.** Right side of the tab. Scrolls the tab contents.
 
-######### Process
-Event: Click
+Each row below has a Below entry, an Above entry, and an Enabled switch. The shared process for a Below or Above edit, or for flipping a switch, is: keep the value temporarily, and enable the Rules Save button. Empty Below or Above is stored as `null`.
 
-1. All Enabled On/Off switches are turned on/enabled
-2. State is stored temporarily
-3. Save button is enabled
-
-######## Tab Scrollbar
-Location: To the right
-Used to scroll the entire tab content area.  This being put in to standardize entry type screens as well as prepare of additional settings.
-
-######### Process
-Event: Click/click and drag or scroll the tab content area
-
-######## Temperature (Below)
-Location: Temperature line/Below column
-Number entry input.  Can be negative.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Temperature (Above)
-Location: Temperature line/Above column
-Number entry input.  Can be negative.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Temperature On/Off switch
-Location: Temperatur line/Enabled column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Save button is enabled
-
-######## Pressure (Below)
-Location: Pressure line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Pressure (Above)
-Location: Pressure line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Pressure On/Off switch
-Location: Pressure line/Enabled Column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Save button is enabled
-
-######## Humidity (Below)
-Location: Hunidity line/Below column
-Percentage Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Humidity (Above)
-Location: Humidity line /Above column
-Percentage Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Humidity On/Off switch
-Location: Humidity line/Enabled Column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Save button is enabled
-
-######## Wind Speed (Below)
-Location: Wind Speed line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Wind Speed (Above)
-Location: Wind Speed line/Above column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Wind Speed On/Off switch
-Location: Wind Speed line/Enabled column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Save button is enabled
-
-######## Rain (Below)
-Location: Rain line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Rain (Above)
-Location: Rain line/Above column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Save button is enabled
-
-######## Rain On/Off switch
-Location: Rain line/Enabled column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Save button is enabled
-
+| Control | Location | Entry |
+| --- | --- | --- |
+| Temperature Below | Temperature line, Below column | Number, negative allowed. Unit: degrees |
+| Temperature Above | Temperature line, Above column | Number, negative allowed. Unit: degrees |
+| Temperature Enabled | Temperature line, Enabled column | On/off |
+| Pressure Below | Pressure line, Below column | Positive number. Unit: inHg |
+| Pressure Above | Pressure line, Above column | Positive number. Unit: inHg |
+| Pressure Enabled | Pressure line, Enabled column | On/off |
+| Humidity Below | Humidity line, Below column | Positive percent |
+| Humidity Above | Humidity line, Above column | Positive percent |
+| Humidity Enabled | Humidity line, Enabled column | On/off |
+| Wind Speed Below | Wind Speed line, Below column | Positive number. Unit: mph |
+| Wind Speed Above | Wind Speed line, Above column | Positive number. Unit: mph |
+| Wind Speed Enabled | Wind Speed line, Enabled column | On/off |
+| Rain Below | Rain line, Below column | Positive number. Unit: in/h |
+| Rain Above | Rain line, Above column | Positive number. Unit: in/h |
+| Rain Enabled | Rain line, Enabled column | On/off |
 
 ###### General Settings Tab
-The General Settings Tab allows the user to update general information about the node and to subscribe/unsubscribe.
 
+Edits the bound node's `meshNodeID`, `name`, and `description`. Subscription buttons send Subscribe (2) and Unsubscribe (3) for this node.
 
-####### General Settings Tab Display Elements
+**Subscription Last Action.** To the right of the `Last Action Date/Time:` label. Shows `lastSubscriptionAction` and `lastSubscriptionAt`, for example `Subscribed - 12/13/2026 4:00 PM`.
 
-######## Subscription Last Action Date/Time
-Location: In tab content,to the right of the "Last Action Date/Time" label.
-Shows the last action and date/time of the action.  This could either be a subscription or an unsubscription.
+**General Settings Save Button.** Upper right. Enabled when Mesh Node ID, Name, or Description has a temporary change.
 
+Process, click:
 
-####### General Settings Tab Control/Entry Elements
+1. Store the temporary `meshNodeID`, `name`, and `description` on this record.
+2. Write `CP-01-Settings.json`.
+3. Disable the button.
+4. Refresh the header identity from the saved values.
 
-######## Save button
-Location: Upper right of tab content area
-If enabled saves any changes to permanant storage.
+This Save does not change Rules, health color, or `nodeSettings`.
 
-######### Process
-Event: Click
+**General Settings Tab Scrollbar.** Right side of the tab. Scrolls the tab contents.
 
-1. All values are permanantly stored
-2. Save button is disabled
-3. Alert state is changed as needed
+**Mesh Node ID Entry.** Next to the `Mesh Node ID:` label. Digits only.
 
+Process, edit: keep the value temporarily and enable Save. The header and message matching keep using the saved id until Save.
 
-######## Tab Scrollbar
-Location: To the right
-Used to scroll the entire tab content area.  This being put in to standardize entry type screens as well as prepare of additional settings.
+**Name Entry.** Next to the `Name:` label.
 
-######### Process
-Event: Click/click and drag or scroll the tab content area
+Process, edit: keep the value temporarily and enable Save.
 
+**Description Entry.** Next to the `Description` label.
 
-######## Mesh Node ID Entry
-Location: In tab content, next to the "Mesh Node ID:" label
-Allows the user to enter the meshNodeID used to send/receive messages from the node.
+Process, edit: keep the value temporarily and enable Save.
 
-######### Process
-Event: Click
+**Subscribe Button.** Under the last-action line, left of Unsubscribe.
 
-1. Value is temporarily stored
-2. Save button is enabled
+Process, click:
 
-######## Name Entry
-Location: In tab content, next to the "Name:" label
-Allows the user to enter the name of the node.
+1. Send Subscribe (2) with `tni` set to the bound record's saved `meshNodeID`.
+2. Set `subscribed` true, `lastSubscriptionAction` to `Subscribed`, and `lastSubscriptionAt` to the RTC time.
+3. Update the last-action line and the Subscribed checkbox on the Nodes tab and the Main Dashboard.
+4. Write `CP-01-Settings.json`.
 
-######### Process
-Event: Click
+**Unsubscribe Button.** To the right of Subscribe.
 
-1. Value is temporarily stored
-2. Save button is enabled
+Process, click:
 
-
-######## Description Entry
-Location: In tab content, next to the "Description:" label
-Allows the user to enter the description of the node.
-
-######### Process
-Event: Click
-
-1. Value is temporarily stored
-2. Save button is enabled
-
-
-######## Subscribe Button
-Location: In tab content, under the "Last Action Date/Time:" Label, to the left of the Unsubscribe buttonn
-Allows the user to send a subscribe message to the associated node.
-
-######### Process
-Event: Click
-
-1. A subscribe message is sent to the node
-
-
-######## Unsubscribe Button
-Location: In tab content, under the "Last Action Date/Time:" Label, to the right of the Subscribe buttonn
-Allows the user to send an unsubscribe message to the associated node.
-
-######### Process
-Event: Click
-
-1. An unsubscribe message is sent to the node
-
-
-
-
-
+1. Send Unsubscribe (3) with `tni` set to the bound record's saved `meshNodeID`.
+2. Set `subscribed` false, `lastSubscriptionAction` to `Unsubscribed`, and `lastSubscriptionAt` to the RTC time.
+3. Update the last-action line and the Subscribed checkbox on the Nodes tab and the Main Dashboard.
+4. Write `CP-01-Settings.json`.
 
 ###### Node Settings Tab
-The Node Settings Tab allows the user to get and set settings used by the node.  The user would normally follow the following process:
 
-1. User clicks the Get button
-2. A GetSettings message is sent to the node
-3. The node sends a GetSettingsReport message to this CP-01 (this node)
-4. The Node Settings values are updated on the screen and the Set button is enabled.
-5. The user updates the values
-6. The user clicks the Set button
-7. A setSettings message is sent to the node with the updated values
+This tab edits a draft of the bound node's WM-01 settings. Get loads them from the node. Set sends them to the node. Neither action reads or writes `rules`.
 
+When the tab opens, fill the fields from `nodeSettings` if that object exists. Otherwise leave the fields blank. Set stays disabled until the user changes the draft. Restored values after power-up are the stored `nodeSettings`, which is the later of the last Get Settings Response (7) and the last Set Settings (8) for this node.
 
+After a user change, enable Set when the draft has `environmentSamplingIntervalSeconds`, `environmentReportIntervalMinutes`, and `environmentReportEnabled`, and each alert has an enabled flag. Below and Above may be empty (`null`). Filling the fields from storage or from Get Settings Response (7) is not by itself a user change.
 
+**Node Settings Get Button.** Top right, left of Set.
 
-####### Node Settings Tab Display Elements
+Process, click: send Get Settings (6) with `tni` set to the bound record's saved `meshNodeID`. Get Settings Response (7) fills this tab when the screen is still bound to that node. Set stays disabled until the user then changes a value.
 
-None
+**Node Settings Set Button.** Top right, right of Get.
 
+Process, click, when the button is enabled:
 
-####### Node Settings Tab Control/Entry Elements
-The settings on this tab are blank until the user does a Get.  The Set button is disabled until all the values are entered by the user or the Get fills them and the user has changed them.
+1. Send Set Settings (8) to the bound record's saved `meshNodeID`. The body is the draft schedule and the five alert triples. `subscribers` is omitted.
+2. Store that payload as this node's `nodeSettings`, with `storedAt` set to the RTC time.
+3. Write `CP-01-Settings.json`.
 
-######## Get Button
-Location: In tab content, at the top right to the left of the Set button
-Allows the user to send a get settings message to the associated node.  This will allow you to see the latest settings.
+**Environment Sampling Seconds.** Right of the `Environment Sampling` label. Seconds between samples. The mockup shows the word `Every` before the field and `seconds` after it.
 
-######### Process
-Event: Click
+Process, edit: keep the value temporarily. Enable Set when the draft meets the rule above.
 
-1. A Get settings message is sent to the node
+**Environment Report Minutes.** Right of the `Environment Report` label. Minutes between periodic reports. The mockup shows `Every` before the field and `minutes` after it.
 
+Process, edit: keep the value temporarily. Enable Set when the draft meets the rule above.
 
-######## Set Button
-Location: In tab content, at the top right to the right of the Get button
-Allows the user to send a set settings message to the associated node.  This will allow you to send the updated settings to the node.  This done if the Set button is enabled.
+**Environment Report Enabled.** Right of the `Environment Report Enabled` label. On/off.
 
-######### Process
-Event: Click
+Process, change: keep the value temporarily. Enable Set when the draft meets the rule above.
 
-1. A Set settings message is sent to the node
+**Node Settings Disable All.** Under the Below / Above headings.
 
+Process, click: set every alert `enabled` flag in the draft to false, and enable Set when the draft meets the rule above.
 
-######## Environment Sampling Seconds
-Location: In tab content, at the right of the "Environment Sampling" label
-Allows the user to enter the number of seconds to wait between the node sampling the weather.
+**Node Settings Enable All.** To the right of Disable All.
 
-######### Process
-Event: The user updates the value
+Process, click: set every alert `enabled` flag in the draft to true, and enable Set when the draft meets the rule above.
 
-1. The value is temporarily stored
-2. The Set button is enabled if there are values for all fields
+**Node Settings Tab Scrollbar.** Right side of the tab. Scrolls the tab contents, including the schedule block and the alert block.
 
-######## Environment Report Minutes
-Location: In tab content, at the right of the "Environment Report" label
-Allows the user to enter the number of minutes to wait between the node sending the weather report.
+The alert rows use the same locations and entry rules as the Rules tab. The process is different: the temporary value is part of the node-settings draft, and the Set button is enabled when the draft meets the rule above. These edits are not written to `rules`.
 
-######### Process
-Event: The user updates the value
+| Control | Location | Entry |
+| --- | --- | --- |
+| Temperature Below | Temperature line, Below column | Number, negative allowed. Unit: degrees |
+| Temperature Above | Temperature line, Above column | Number, negative allowed. Unit: degrees |
+| Temperature Enabled | Temperature line, Enabled column | On/off |
+| Pressure Below | Pressure line, Below column | Positive number. Unit: inHg |
+| Pressure Above | Pressure line, Above column | Positive number. Unit: inHg |
+| Pressure Enabled | Pressure line, Enabled column | On/off |
+| Humidity Below | Humidity line, Below column | Positive percent |
+| Humidity Above | Humidity line, Above column | Positive percent |
+| Humidity Enabled | Humidity line, Enabled column | On/off |
+| Wind Speed Below | Wind Speed line, Below column | Positive number. Unit: mph |
+| Wind Speed Above | Wind Speed line, Above column | Positive number. Unit: mph |
+| Wind Speed Enabled | Wind Speed line, Enabled column | On/off |
+| Rain Below | Rain line, Below column | Positive number. Unit: in/h |
+| Rain Above | Rain line, Above column | Positive number. Unit: in/h |
+| Rain Enabled | Rain line, Enabled column | On/off |
 
-1. The value is temporarily stored
-2. The Set button is enabled if there are values for all fields.
+#### Processes for received messages
 
-######## Environment Report Enabled
-Location: In tab content, at the right of the "Environment Report Label" label
-Allows the user to enable/disable the Environment Report.  When sent this will let the node know if it should send weather reports.
+These processes run when a message arrives. Each one starts by matching `fni` to a saved `meshNodeID`. If there is no match, the process stops.
 
-######### Process
-Event: The user enables/disables
+##### Weather Report (5) received
 
-1. The value is temporarily stored
-2. The Set button is enabled if there are values for all fields.
+1. Match `fni` to a node record. Stop when there is no match.
+2. Store `temperature`, `pressure`, `humidity`, `windSpeed`, and `rainInchesPH` on that node's `weather`, and set `weather.receivedAt` and `lastMessageAt` to the RTC time.
+3. For each Rule measurement, append an alert row when this report trips that Rule and the previous stored weather for this node did not trip the same side of that Rule. A first report with no previous weather appends a row for each measurement that trips. The row fields are:
+   - Date/Time: `weather.receivedAt`
+   - Name: `Temperature`, `Pressure`, `Humidity`, `Wind Speed`, or `Rain`
+   - Value: the measurement with its unit (`degrees`, `inHg`, `%`, `mph`, or `in/h`)
+   - Description: `Lower Threshold Exceeded` or `Upper Threshold Exceeded`
+4. When a row is appended and `alertAudio` is true, sound the buzzer.
+5. Recalculate that node's health color.
+6. Refresh that node's Main Dashboard row and the pie chart.
+7. When the open WM-01 Node Screen is bound to this record, refresh its header, gauges, last-weather time, and alerts table.
+8. Write `CP-01-Settings.json`.
 
+A Weather Report (5) that WM-01 sends because its own alert tripped is still only measurements. The alert row exists when this node's Rules trip.
 
-######## Disable All button
-Location: Line below the "Below" "Above" column labels/to the right
-Turns off/disables all On/Off switches
+##### Ping Response (0) received
 
-######### Process
-Event: Click
+1. Match `fni` to a node record. Stop when there is no match.
+2. Set `lastMessageAt` to the RTC time.
+3. Recalculate that node's health color.
+4. Refresh that node's Main Dashboard row and the pie chart.
+5. When the open WM-01 Node Screen is bound to this record, refresh its header last-message time and status color.
+6. Write `CP-01-Settings.json`.
 
-1. All Enabled On/Off switches are turned off/disabled
-2. State is stored temporarily
-3. Set button is enabled
+##### Get Settings Response (7) received
 
-######## Enable All button
-Location: Line below the "Below" "Above" column labels/to the right of the "Disable All" button
-Turns on/enables all On/Off switches
-
-######### Process
-Event: Click
-
-1. All Enabled On/Off switches are turned on/enabled
-2. State is stored temporarily
-3. Set button is enabled
-
-######## Tab Scrollbar
-Location: To the right
-Used to scroll the entire tab content area.  This being put in to standardize entry type screens as well as prepare of additional settings.
-
-######### Process
-Event: Click/click and drag or scroll the tab content area
-
-######## Temperature (Below)
-Location: Temperature line/Below column
-Number entry input.  Can be negative.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Temperature (Above)
-Location: Temperature line/Above column
-Number entry input.  Can be negative.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Temperature On/Off switch
-Location: Temperatur line/Enabled column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Set button is enabled
-
-######## Pressure (Below)
-Location: Pressure line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Pressure (Above)
-Location: Pressure line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Pressure On/Off switch
-Location: Pressure line/Enabled Column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Set button is enabled
-
-######## Humidity (Below)
-Location: Hunidity line/Below column
-Percentage Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Humidity (Above)
-Location: Humidity line /Above column
-Percentage Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Humidity On/Off switch
-Location: Humidity line/Enabled Column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Set button is enabled
-
-######## Wind Speed (Below)
-Location: Wind Speed line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Wind Speed (Above)
-Location: Wind Speed line/Above column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Wind Speed On/Off switch
-Location: Wind Speed line/Enabled column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Set button is enabled
-
-######## Rain (Below)
-Location: Rain line/Below column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Rain (Above)
-Location: Rain line/Above column
-Number entry input.  Can only be positive.
-
-######### Process
-Event: User enters number
-
-1. Data is temporarily saved
-2. Set button is enabled
-
-######## Rain On/Off switch
-Location: Rain line/Enabled column
-On/Off switch
-
-######### Process
-Event: User turns on/off
-
-1. State is temporarily saved
-2. Set button is enabled
-
-#### Processes
-
-##### WeatherReport Message Received
-This process runs when a WeatherReport message has been received from a node
-
-###### Steps
-1. Determine the source node meshNodeID
-2. Update the weather info related to the from node
-3. Update the appropriate screens
-4. Update the last message received date/time for the from node
-5. Update the last weatherreport message received for the from node
-6. Permanantly store the appropriate information
-
-##### PingRequestReponse Message Received
-This process runs when a PingRequestResponse message has been received from a node
-
-###### Steps
-1. Determine the source node meshNodeID
-3. Update the apporpriate screens
-4. Update the last message received date/time for the from node
-5. Permanantly store the appropriate information
-
-
-##### GetSettingsResonse Message Received
-This process runs when a GetSettingsResponse message has been received from a node
-
-###### Steps
-1. Determine the source node meshNodeID
-2. Update the settings info related to the from node
-3. Update the appropriate screens
-4. Update the last message received date/time for the from node
-5. Permanantly store the appropriate information
-
-
+1. Match `fni` to a node record. Stop when there is no match.
+2. Store the schedule and five alert triples as that node's `nodeSettings`, with `storedAt` set to the RTC time. Leave `rules` unchanged.
+3. Set `lastMessageAt` to the RTC time.
+4. Recalculate that node's health color.
+5. Refresh that node's Main Dashboard row and the pie chart.
+6. When the Node Settings tab is open for this record, fill the fields from the message.
+7. When the WM-01 Node Screen header is showing this record, refresh the last-message time and status color.
+8. Write `CP-01-Settings.json`.
 
 ### WM-01 - Laundry Weather Monitor
 
-Node used to monitor weather related to laundry decisions.  
+WM-01 monitors weather used for laundry decisions.
 
-Node Type: WM-01
+Node type: WM-01
 
 #### Hardware
 
-* SparkFun Thing Plus - ESP32 WROOM (U.FL)  (P/N WRL-17381)
-* SparkFun Atmospheric Sensor Breakout - BME280 (Qwiic)  (P/N SEN-15440)
-* Anemometer Sensor Wind Speeds Cup, Wind Speed Sensor with 8M Waterproof Cable 4cm Mounting Hole Anti Interference 3 Cups Wind Speed Detector 0‑3.8v.  (P/N Yuecoomg948qozmu)
-* Sparkfun Rain Gauge (P/N SEN-28867)
+- SparkFun Thing Plus - ESP32 WROOM (U.FL) (P/N WRL-17381)
+- SparkFun Atmospheric Sensor Breakout - BME280 (Qwiic) (P/N SEN-15440)
+- Anemometer Sensor Wind Speeds Cup, Wind Speed Sensor with 8M Waterproof Cable 4cm Mounting Hole Anti Interference 3 Cups Wind Speed Detector 0-3.8v. (P/N Yuecoomg948qozmu)
+- Sparkfun Rain Gauge (P/N SEN-28867)
 
-##### Sensor Connections
+##### Sensor connections
 
-###### BME280
+**BME280.** Connected with the Qwiic cable (I2C).
 
-This uses the qwiic cable (I2C)
+**Anemometer (P/N Yuecoomg948qozmu).** The anemometer positive wire connects to pin A2 (GPIO34, ADC1). The anemometer negative wire connects to GND. See `WM-01/Anemometer Wiring.png`.
 
-###### Anemometer (P/N Yuecoomg948qozmu)
+**Sparkfun Rain Gauge (P/N SEN-28867).** One rain-gauge wire connects to pin A0 (GPIO26). The other connects to GND. See `WM-01/Rain Gauge Schematic.txt`.
 
-The Anemometer + wire will be connected to the node Pin A2 (GPIO34 ADC1 Pin).
-The Anemometer - wire will be connected to the node GND
+##### Flash memory
 
-See **Anemometer Wiring.png** for illustration of the wiring.
-
-###### Sparkfun Rain Gauge (P/N SEN-28867)
-
-1 Rain Gauge wire will be attached to Pin A0 (GPIO26)
-1 Rain Gauge wire will be attached to the node GND
-
-See **Rain Gauge Schematic.txt** for illustration of the wiring.
-
-##### Flash Memory (Permanant Memory)
-
-The Sparkfun Thing Plus ESP32 WROOM has 16MB of Embedded SPI flash storage.  A small part of this storage is to be partitioned as a Filesystem partition to hold the WM-01-Settings.json file.  The LittleFS filesystem should be used for this purpose.   The partition should be created once and available from that point on so that changes to the WM-01-Settings.json file are not lost.  During operation updates will be made to this .json file based on events.
+The SparkFun Thing Plus ESP32 WROOM has 16MB of embedded SPI flash. A filesystem partition, created once and kept across reboots, holds `WM-01-Settings.json`. Use LittleFS. Updates to that file are kept when the node powers off.
 
 #### Properties
 
-Properties are values stored in working memory some of which are also stored in WM-01-Settings.json (Permanant Memory).
+Working memory holds every property below. Permanent properties are also stored in `WM-01-Settings.json`. Field names match Get Settings Response (7) and Set Settings (8), except `subscribers` and the live readings. `subscribers` is permanent and changes only when Subscribe (2) or Unsubscribe (3) arrives. Live readings and the rain window are working memory only; sampling fills them again after power-up.
 
-| Name | Permanant | Description | Default |
+| Name | Permanent | Description | Default |
 | --- | --- | --- | --- |
-| weatherSamplingFrequency | true | Frequency for sampling all sensors in seconds (#.##) | 5 |
-| weatherReportingEnabled | true | Boolean that determines if reports should be published | true |
-| weatherReportingFrequency | true | Frequency for publishing the report to subscribers(#.##) in minutes | 15 |
-| temperatureAlertTrigger | true | Array of temperature lower and upper bounds used for alerting ([#.##,#.##])| [35 , null] |
-| pressureAlertTrigger | true | Array of pressure lower and uppoer bounds used for alerting ([#.##,#.##])| [ null, null] |
-| humidityAlertTrigger | true | Array of humidity lower and uppoer bounds used for alerting ([#.##,#.##])| [ null, 75.0] |
-| rainInchesPHAlertTrigger | true | Array of rain inches per hour lower and uppoer bounds used for alerting ([#.##,#.##])| [null, 1.0] |
-| subscribers | true | List of nodes that should receive reports and alerts | [] |
-| temperature | false | Latest temperature in degrees | null |
-| pressure | false | Latest pressure  inHg (inches mercury) | null |
-| humidity | false | Latest humidity % | null |
-| windSpeed | false | Latest wind speed | null |
-| rainInchesPH | false | Latest rain inches per hour | null |
-| rainInchesPHRollingWindow | false | Rolling window of rain measurements | [] |
+| environmentSamplingIntervalSeconds | true | Seconds between sensor samples | 15 |
+| environmentReportIntervalMinutes | true | Minutes between periodic Weather Report (5) messages | 5 |
+| environmentReportEnabled | true | When true, publish the periodic Weather Report (5) and a Weather Report (5) when a local alert newly trips | true |
+| temperatureAlert | true | `[below, above, enabled]` in Fahrenheit | [35.0, null, true] |
+| pressureAlert | true | `[below, above, enabled]` in inHg | [35.0, 70.0, true] |
+| humidityAlert | true | `[below, above, enabled]` in percent | [null, 80.0, false] |
+| windSpeedAlert | true | `[below, above, enabled]` in mph | [null, 10.0, true] |
+| rainAlert | true | `[below, above, enabled]` in inches per hour | [null, 1.0, true] |
+| subscribers | true | `meshNodeID` values that receive published Weather Report (5) messages | [] |
+| temperature | false | Latest Fahrenheit | null |
+| pressure | false | Latest inHg | null |
+| humidity | false | Latest percent | null |
+| windSpeed | false | Latest mph | null |
+| rainInchesPH | false | Latest inches per hour | null |
+| rainInchesPHRollingWindow | false | Timestamps of rain-gauge tips | [] |
+
+`WM-01-Settings.json` stores the permanent rows. See `WM-01/WM-01-Settings.json` for an example of those fields. Live readings are left out of that file.
 
 #### Processes
 
-##### Node Start
+##### Node start
 
-This process is run when the node is turned on.
+Runs when the node is powered on.
 
-###### Steps
+1. If `WM-01-Settings.json` does not exist, create it with the permanent defaults above.
+2. Read the permanent properties into working memory.
+3. Leave the live readings and `rainInchesPHRollingWindow` at their defaults.
 
-1. Determine if the WM-01-Settings.json exists
+##### Weather sampling
 
-   1.1.  If it does not exist:  
-             1.1.1. Create it with the default values in Permananc Memory  
-             1.1.2. Read the appropriate properties into working memory  
-           1.2. If it does exist:  
-             1.2.1. Read the appropriate properties into working memory
+Trigger: every `environmentSamplingIntervalSeconds`. Sampling runs whether or not `environmentReportEnabled` is true, so a later Weather Report Request (4) can be answered with current readings.
 
-##### Weather Sampling
+1. Read the BME280 for temperature, pressure, and humidity.
+2. Set `temperature` to Fahrenheit, converting if the sensor value is Celsius.
+3. Set `pressure` to inHg, converting if the sensor value is in another unit.
+4. Set `humidity` to percent.
+5. Read the anemometer.
+6. Set `windSpeed` to mph, converting the anemometer voltage to mph.
+7. Set `rainInchesPH` from `rainInchesPHRollingWindow`. Count tips whose timestamps are within the last 15 minutes (900,000 ms):
 
-This process runs based on the weatherSamplingFrequency (seconds).
+$$\text{Inches/Hour} = (\text{Tips in last 15 mins} \times 0.011) \times 4$$
 
-Trigger:  Starts when the environmentSamplingIntervalSeconds interval has.
+A 15-minute window avoids a spike from two tips that land close together, and it still moves soon after rain starts or stops.
 
-###### Steps
+8. Compare the new readings with `temperatureAlert`, `pressureAlert`, `humidityAlert`, `windSpeedAlert`, and `rainAlert`.
+9. When `environmentReportEnabled` is true, and at least one enabled alert newly trips (it trips now and the same side did not trip on the previous sample), send one Weather Report (5) to each `meshNodeID` in `subscribers`. The message contains the current measurements and no alert name. `tni` is that subscriber. `fni` is this node's `meshNodeID`.
 
-1. Read the BME280 to get the temperature, pressure, and humidity values
-2. Set the temperature property =  temperature (convert to degrees if necessary)
-3. Set the pressure property = pressure (convert to InHg if necessary)
-4. Set the humidity property = humidity
-5. Read the anemometor
-6. Set the windSpeed property = wind speed (covert anemometor voltage reading to mph)
-7. Calculate and set the rainInchesPH
+##### Rain detected
 
-   7.1 count how many timestamps in the buffer (rainInchesPHRollingWindow) occurred within the last 15 minutes (900,000 ms):$$\text{Inches/Hour} = (\text{Tips in last 15 mins} \times 0.011) \times 4$$(Using a 10- or 15-minute sliding window avoids wild spikes from two drops falling close together while still reacting quickly when a storm starts or stops.)
-8. Determine if any weather properties require an alert
-9. If any weather property requires an alert for an enabled alert
+Trigger: falling-edge interrupt when the rain-gauge circuit closes.
 
-   9.1. For each subscriber  
-             9.1.1. Generate a weather report message  
-             9.1.2. Send the message to the subscriber
+1. Append the current timestamp to `rainInchesPHRollingWindow`.
 
-##### Rain Detected
+`rainInchesPH` is calculated in Weather sampling.
 
-This process runs as an ISR falling edge interupt whenever the rain gauge circuit closes.
+##### Answer Ping Request (1)
 
-Additional Notes:
+Trigger: Ping Request (1) is received.
 
-Trigger:  This process runs as an ISR falling edge interupt whenever the rain gauge circuit closes.
+1. Read `fni` from Ping Request (1).
+2. Build Ping Response (0). Set its `tni` to the request's `fni`. Set its `fni` to this node's `meshNodeID`.
+3. Send Ping Response (0) to that `tni`.
 
-###### Steps
+##### Periodic weather report
 
-1. Add the timestamp to the rolling window (rainInchesPHRollingWindow)
+Trigger: `environmentReportEnabled` is true and `environmentReportIntervalMinutes` has elapsed since the last periodic send.
 
-###### Additional Notes
+1. Read `subscribers`.
+2. For each subscriber `meshNodeID`, send Weather Report (5) with the current measurements. `tni` is that subscriber. `fni` is this node's `meshNodeID`.
 
-rainInchesPH is calculated during the sampling process.
+This send happens on the interval even when no local alert is tripped. It is independent of the CP-01 Rules on the control panel.
 
-##### Answer Ping Request
+##### Handle Subscribe (2)
 
-Answer a ping request from another node (normally the Control Panel)
+Trigger: Subscribe (2) is received.
 
-Trigger:  A ping message (mtp:1) is received from another node, normally the Control Panel.
+1. Read `fni`.
+2. If that id is already in `subscribers`, stop.
+3. Add it to the working-memory `subscribers` list.
+4. Write `subscribers` to `WM-01-Settings.json`.
 
-###### Steps
+##### Handle Unsubscribe (3)
 
-1. Read the ping message (mtp:1) to get the fni
-2. Generate a ping response message (mtp:0)
+Trigger: Unsubscribe (3) is received.
 
-   2.1 Use the fni as the tni
-           2.2 Use the node's meshNodeID as the fni
-3. Send the ping response messasge (mtp:0) to the fni
+1. Read `fni`.
+2. If that id is not in `subscribers`, stop.
+3. Remove it from the working-memory `subscribers` list.
+4. Write `subscribers` to `WM-01-Settings.json`.
 
-##### Weather Report
+##### Handle Weather Report Request (4)
 
-Publishes the weather support
+Trigger: Weather Report Request (4) is received.
 
-Trigger: Executed whenever weatherReportingEnabled is true and weatherReportingFrequency has passed.
+1. Send Weather Report (5) to the request's `fni`, using the current measurements.
+2. Send this reply even when `environmentReportEnabled` is false.
 
-###### Steps
+##### Handle Get Settings (6)
 
-1. Determine subscriber meshNodeIDs (in the subscriber property)
-2. For each subscriber meshNodeID
+Trigger: Get Settings (6) is received.
 
-   2.1 Generate the weather report message (mtp:5) for that subscriber
-           2.2. Send the message to that subscriber
+1. Build Get Settings Response (7) from the current permanent schedule and alert properties. Omit `subscribers` and the live readings.
+2. Send Get Settings Response (7) to the request's `fni`.
 
-##### Handle Subscribe Request
+##### Handle Set Settings (8)
 
-Adds a subsriber to the subscribers list if not already subscribed
+Trigger: Set Settings (8) is received.
 
-Trigger: Executed whenever subscribe message (mtp:2) is received
-
-###### Steps
-
-1. Determine if the subscriber (fni) is already in subscribers list
-2. If the subscriber is not in the list
-
-   2.1 Add the subscriber to the working memory subscribers list
-           2.2 Update the permanant memory subscribers with the updated list
-
-##### Handle Unsubscribe Request
-
-Removes a subscriber from the subscribers list if it is in the list
-
-Trigger: Executed whenever unsubscribe message (mtp:3) is received
-
-###### Steps
-
-1. Determine if the subscriber (fni) is in subscribers list
-2. If the subscriber is in the list
-
-   2.1 Remove the subscriber from the working memory subscribers list  
-          2.2 Update the permanant memory subscribers with the updated list
-
-##### Handle WeatherReportRequest
-
-Handle receipt of a WeatherReportRequest message
-
-Trigger: Executed whenever WeatherReportRequest message (mtp:4) is received
-
-###### Steps
-
-1. Generate and send a Weather Report Message (mtp:5) to the fni
-
-##### Handle GetSettings message
-
-Handle receipt of a GetSettings message
-
-Trigger: Executed whenever GetSettings message (mtp:6) is received
-
-###### Steps
-
-1. Generate a Get Node Settings Response message (mtp:7) based on the current properties
-2. Send the message to the fni
-
-##### Handle SetSettings message
-
-Handle receipt of a SetSettings message
-
-Trigger: Executed whenever SetSettings message (mtp:8) is received
-
-###### Steps
-
-1. Set working and permanant properties based on the message.
-
-## Messages
-
-These are the JSON messagers that will be exchanged using the painlessMESH library.
-
-### Common Messages
-
----
-
-#### Message 0 - Ping Response
-
-This is used to repond to a ping request message.
-
-| From Node Type     | To Node Type  | Message Type | Name         | Description                   |
-| ------------------ | ------------- | ------------ | ------------ | ----------------------------- |
-| Any Node/All Nodes | Requestion node (normally Control Panel) | 0  | PingResponse | Response to a ping message |
-
-Example:
-
-```
-{
-     mtp: 0,
-     fni:1212121,
-     tni:3343434
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-```
-
----
-
-#### Message 1 - Ping Request
-
-Used to request a ping response from a node to determine accessibility of a node.
-
-| From Node Type                   | To Node Type | Message Type | Name | Description                                                    |
-| -------------------------------- | ------------ | ------------ | ---- | -------------------------------------------------------------- |
-| A node (usually a Control Panel) | Any Node     | 1            | Ping | Request to receive simple response to determine accessibility. |
-
-Example:
-
-```
-{ 
-    mtp: 1, 
-    fni:3343434, 
-    tni:1212121   
-}
-
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-
-```
-
----
-
-#### Message 2 - Subscribe
-
-Request from a node to subscribe to a node.
-
-| From Node Type                     | To Node Type | Message Type | Name      | Description                                      |
-| ---------------------------------- | ------------ | ------------ | --------- | ------------------------------------------------ |
-| Any node (usually a Control Panel) | Any Node     | 2            | Subscribe | Request to subscribe to a message type of a node |
-
-Example:
-
-```
-{
-    mtp: 2,
-    fni:3343434,
-    tni:1212121
-
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-  
-```
-
----
-
-#### Message 3 - Unsubscribe
-
-Request from a node to unsubscribe from a node.
-
-| From Node Type                      | To Node Type | Message Type | Name        | Description                                        |
-| ----------------------------------- | ------------ | ------------ | ----------- | -------------------------------------------------- |
-| Any node ( usually a Control Panel) | Any Node     | 3            | Unsubscribe | Request to unsubscribe to a message type of a node |
-
-Example:
-
-```
-{
-    mtp: 3,
-    fni:3343434,
-    tni:1212121
-
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-  
-```
-
-### Laundry Weather Node Messages
-
-##### Trigger Patterns
-
-Triggers are a 2 part array used for alerts.  Trigger patterns identify when an alert is triggered.  There are lower and upper bounds.   Anything below the lower bound will trigger an alert.  Anything above the upper bound will also trigger an alert.  If a null exists in either position then that trigger will not trigger an alert.
-
-Patterns:
-
-```
-  null = No Alert
-  [45,null] = Alert on <= 45
-  [null,100] = Alert on >= 100
-  [25,50] = Alert on <= 25 or >= 50
-```
-
----
-
-#### Message 4 - WeatherReportRequest
-
-This is the request for the Laundry Weather Node to respond with a weather report.
-
-| From Node Type | To Node Type         | Message Type | Name                 | Description                                |
-| -------------- | -------------------- | ------------ | -------------------- | ------------------------------------------ |
-| Any Node (usually a Control Panel)  | Laundry Weather Node | 4            | WeatherReportRequest | Message requesting the weather information |
-
-Example:
-
-```
-{
-    mtp: 4,
-    fni:3343434,
-    tni:1212121 
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-
-```
-
----
-
-#### Message 5 - WeatherReport
-
-Used to send the weather data to subscriber nodes.
-
-| From Node Type     | To Node Type       | Message Type  | Name         | Description  | 
-| --- | --- | --- | --- | --- |
-| Laundry Weather Node | Any node  | 5   | WeatherReport | Weather information message | 
-
-Example:
-
-```
-{
-     mtp: 5,
-     fni:1212121,
-     tni:3343434,
-     tmp:33.0,
-     prs:23.0,
-     hum:10,
-     wsp:3.0,
-     rih:4.0
-
-
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-  tmp = Temperature in Farenheit
-  prs = Barometric Pressure, inches mercury (inHg)
-  hum = Humidity,  % Relative humidty
-  wsp = Wind speed, MPH
-  rih = Rain in inches per hour
-```
-
----
-
-#### Message 6 - Get Settings
-
-Used to request that the Laundry Weather Node send back its current settings.
-
-| From Node Type     | To Node Type       | Message Type  | Name         | Description  | 
-| --- | --- | --- | --- | --- |
-| Any node (usually a Control Panel) | Laundry Weather Node | 6   | Settings | Get Node Settings | 
-
-Example:
-
-```
-{
-    mtp: 6,
-    fni:3343434, 
-    tni:1212121
- 
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-
-
-```
-
----
-
-#### Message 7 - Get Node Settings Response
-
-Used to send settings as a response to a GetSettings request
-
-| From Node Type     | To Node Type       | Message Type  | Name         | Description  | 
-| --- | --- | --- | --- | --- |
-| Laundry Weather Node | Any nocde (usually a Control Panel)  | 7  | SettingsResponse | Node Settings Response | 
-
-Example:
-
-```
-{
-     mtp: 7,
-     fni:1212121, 
-     tni:3343434,
-     wcs: 5,
-     wrs: 5,
-     wre: true,
-     tmpt: [null,25.0],
-     prst: null,
-     humt: null,
-     wspt: [4.0,null],
-     riht: [1.0,null]
-
-
-
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-  wcs: Weather sampling schedule in seconds.  Determines how often to check weather sensors
-  wrs: Weather report cchedule in minutes.  Determines how often to send the standard weather report
-  wre: Weather reporting enabled.  This also applies to alerts.
-  tmpt = Temperature alert trigger [<lower value>,<upper value>]
-  prst = Pressure alert trigger
-  humt = Humidity alert trigger
-  wspt = Wind speed alert trigger
-  riht = Rain inches per hour alert trigger
-
-```
-
----
-
-#### Message 8 - Set Settings
-
-Used to send settings that override the current settings
-
-| From Node Type     | To Node Type       | Message Type  | Name         | Description  | 
-| --- | --- | --- | --- | --- |
-| Any node (usually a Control Panel) | Laundry Weather Node | 8  | Settings | Set Node Settings | 
-
-Example:
-
-```
-{
-    mtp: 8,
-    fni:3343434,
-    tni:1212121, 
-    wcs: 5,
-    wrs: 5,
-    wre: true,
-    tmpt: [null,25.0],
-    prst: null,
-    humt: null,
-    wspt: [4.0,null],
-    riht: [1.0,null]
-}
-```
-
-where:
-
-```
-  mtp = Message Type
-  fni = From Node ID
-  tni = To Node ID
-  wcs: Weather sampling schedule in seconds.  Determines how often to check weather sensors
-  wrs: Weather report cchedule in minutes.  Determines how often to send the standard weather report
-  wre: Weather reporting enabled.  This also applies to alerts.
-  tmpt = Temperature alert trigger [<lower value>,<upper value>]
-  prst = Pressure alert trigger
-  humt = Humidity alert trigger
-  wspt = Wind speed alert trigger
-  riht = Rain inches per hour alert trigger
-
-```
+1. Set the working-memory schedule and alert properties from the message: `environmentSamplingIntervalSeconds`, `environmentReportIntervalMinutes`, `environmentReportEnabled`, `temperatureAlert`, `pressureAlert`, `humidityAlert`, `windSpeedAlert`, and `rainAlert`.
+2. Write those properties to `WM-01-Settings.json`.
+3. Leave `subscribers` and the live readings unchanged.
