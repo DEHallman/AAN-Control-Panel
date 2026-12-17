@@ -1240,6 +1240,39 @@ Event: User turns on/off
 
 #### Processes
 
+##### WeatherReport Message Received
+This process runs when a WeatherReport message has been received from a node
+
+###### Steps
+1. Determine the source node meshNodeID
+2. Update the weather info related to the from node
+3. Update the appropriate screens
+4. Update the last message received date/time for the from node
+5. Update the last weatherreport message received for the from node
+6. Permanantly store the appropriate information
+
+##### PingRequestReponse Message Received
+This process runs when a PingRequestResponse message has been received from a node
+
+###### Steps
+1. Determine the source node meshNodeID
+3. Update the apporpriate screens
+4. Update the last message received date/time for the from node
+5. Permanantly store the appropriate information
+
+
+##### GetSettingsResonse Message Received
+This process runs when a GetSettingsResponse message has been received from a node
+
+###### Steps
+1. Determine the source node meshNodeID
+2. Update the settings info related to the from node
+3. Update the appropriate screens
+4. Update the last message received date/time for the from node
+5. Permanantly store the appropriate information
+
+
+
 ### WM-01 - Laundry Weather Monitor
 
 Node used to monitor weather related to laundry decisions.  
