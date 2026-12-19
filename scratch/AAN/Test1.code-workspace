@@ -1,0 +1,33 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../../../../Volumes/T7_Shield_Dev/PlatformIOTestRepos/Test1"
+		},
+		{
+			"name": "Test222",
+			"path": "../../../Test222"
+		},
+		{
+			"name": "ESP-Now-Mesh-1",
+			"path": "../../../ESP-Now-Mesh-1"
+		},
+		{
+			"name": "ESR-Now-Mesh-2",
+			"path": "../../../ESR-Now-Mesh-2"
+		},
+		{
+			"path": "../.."
+		},
+		{
+			"name": "Simple LED Flasher",
+			"path": "../../../Simple LED Flasher"
+		},
+		{
+			"path": "../../../AAN-CP-01"
+		},
+		{
+			"path": "../../../AAN-WM-01"
+		}
+	],
+	"settings": {}
+}

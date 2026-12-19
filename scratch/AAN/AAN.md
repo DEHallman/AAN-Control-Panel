@@ -25,6 +25,7 @@
       - [Associating messages with a node](#associating-messages-with-a-node)
       - [Screens](#screens)
         - [CP-01 Main Dashboard](#cp-01-main-dashboard)
+        - [CP-01 Log](#cp-01-log)
         - [CP-01 General Settings](#cp-01-general-settings)
         - [WM-01 Node Screen](#wm-01-node-screen)
           - [Dashboard Tab](#dashboard-tab)
@@ -54,7 +55,7 @@
 
 The Automated Assistant Network (AAN) is a collection of Arduino/ESP32 nodes that communicate using painlessMesh. There are multiple node types. CP-01 monitors many nodes at the same time. More than one of those nodes can be type WM-01. Later node types follow the same rule: every stored value and every node screen belongs to one node, identified by its `meshNodeID`.
 
-This document specifies CP-01 and WM-01. The screen layout is in `CP-01/CP-01 Screens.bmpr` and the exported PNG mockups in `CP-01/`. There is no exported PNG for the Main Dashboard; that screen is in the Balsamiq file. Mockup sample ids, names, and the strings `WM-1` and `Assistany` are examples. The specified type token is `WM-01`. The product name is Automated Assistant Network.
+This document specifies CP-01 and WM-01. The screen layout is in `CP-01/CP-01 Screens.bmpr` and the exported PNG mockups in `CP-01/`, including `CP-01/CP-01 Main Dashboard.png` and `CP-01/CP-01 Log.png`. Mockup sample ids, names, node counts, and the strings `WM-1` and `Assistany` are examples. The specified type token is `WM-01`. The product name is Automated Assistant Network.
 
 ## Conventions
 
@@ -317,15 +318,25 @@ This display has a real time clock. CP-01 uses it for the current date and time.
 
 ##### Permanent storage
 
-This display has a 32GB flash card. That card is the CP-01 flash drive. `CP-01-Settings.json` is stored on it. The file holds the latest data for every monitored node so the data is still there after CP-01 is turned off and on.
+This display has a 32GB flash card. That card is the CP-01 flash drive. Permanent data is stored on it as JSON files, so the data is still there after CP-01 is turned off and on:
+
+| File | Contents |
+| --- | --- |
+| `panel.json` | `alertAudio` |
+| `nodes.json` | One record per monitored node. Alert rows are not stored in this file |
+| `log.json` | The rolling message log |
+| `alerts/<meshNodeID>.json` | That node's alert rows. The file name is the node's saved `meshNodeID` |
+
+Write a file by saving a temporary file and then replacing the old file. A power cut during the write leaves the previous good copy.
 
 #### Stored data
 
-`alertAudio` is a panel setting. Everything else is stored per node. CP-01 can store many nodes, including many nodes whose `type` is `WM-01`.
+`alertAudio` is stored in `panel.json`. The message log is stored in `log.json`. Node records are stored in `nodes.json`. Alert rows are stored in `alerts/<meshNodeID>.json`. CP-01 can store many nodes, including many nodes whose `type` is `WM-01`.
 
 | Name | Scope | Permanent | Description | Default |
 | --- | --- | --- | --- | --- |
 | alertAudio | Panel | true | Sound the buzzer when a new alert row is added | true |
+| log | Panel | true | Rolling window of messages CP-01 sent and received. At most 50 entries, oldest first | [] |
 | meshNodeID | Node | true | Id of the monitored node. This is the value matched to `fni` | Required when the row is saved |
 | name | Node | true | Display name | New Node |
 | description | Node | true | Display description | New Node |
@@ -336,18 +347,58 @@ This display has a 32GB flash card. That card is the CP-01 flash drive. `CP-01-S
 | lastMessageAt | Node | true | Local time of the last Ping Response (0), Weather Report (5), or Get Settings Response (7) from this node | Empty |
 | rules | Node | true | CP-01 alert triples for this node. Used only to build this node's alert rows and health color | WM-01 default triples when the type is set to WM-01 |
 | weather | Node | true | Last Weather Report (5) measurements and the time that report was received | Empty |
-| alerts | Node | true | Alert rows for this node, newest first | [] |
+| alerts | Node | true | Alert rows for this node, newest first. At most 50 rows | [] |
 | nodeSettings | Node | true | Last Get Settings Response (7) or last Set Settings (8) for this node, plus the time it was stored | Empty |
 
 A new WM-01 node's Rules start as a copy of the WM-01 default triples: `temperatureAlert [35.0, null, true]`, `pressureAlert [35.0, 70.0, true]`, `humidityAlert [null, 80.0, false]`, `windSpeedAlert [null, 10.0, true]`, `rainAlert [null, 1.0, true]`. After that, Rules and the node's own settings change only through their own screens.
 
 Timestamps are local RTC time, stored with enough precision to compare with the clock, and shown on screen as `M/D/YYYY h:MM AM`.
 
-Example shape:
+Example `panel.json`:
 
 ```json
 {
-  "alertAudio": true,
+  "alertAudio": true
+}
+```
+
+Example `log.json`:
+
+```json
+{
+  "entries": [
+    {
+      "dateTime": "2026-11-19T10:00:00",
+      "direction": "Sent",
+      "message": "Ping Request (1)",
+      "from": "Control Panel (3232321)",
+      "to": "Laundry Weather Monitor (34848484)",
+      "detail": ""
+    },
+    {
+      "dateTime": "2026-11-19T10:00:00",
+      "direction": "Received",
+      "message": "Ping Response (0)",
+      "from": "Laundry Weather Monitor (34848484)",
+      "to": "Control Panel (3232321)",
+      "detail": ""
+    },
+    {
+      "dateTime": "2026-11-19T10:05:00",
+      "direction": "Received",
+      "message": "Weather Report (5)",
+      "from": "Laundry Weather Monitor (34848484)",
+      "to": "Control Panel (3232321)",
+      "detail": "95.5 F, 29.9 inHg, 33%, 4.5 mph, 0 in/h"
+    }
+  ]
+}
+```
+
+Example `nodes.json`:
+
+```json
+{
   "nodes": [
     {
       "meshNodeID": 34848484,
@@ -373,14 +424,6 @@ Example shape:
         "windSpeed": 4.5,
         "rainInchesPH": 0
       },
-      "alerts": [
-        {
-          "dateTime": "2026-12-18T09:30:00",
-          "name": "Temperature",
-          "value": "95.0 degrees",
-          "description": "Upper Threshold Exceeded"
-        }
-      ],
       "nodeSettings": {
         "storedAt": "2026-12-17T09:30:00",
         "environmentSamplingIntervalSeconds": 15,
@@ -397,23 +440,41 @@ Example shape:
 }
 ```
 
+Example `alerts/34848484.json`:
+
+```json
+{
+  "alerts": [
+    {
+      "dateTime": "2026-12-18T09:30:00",
+      "name": "Temperature",
+      "value": "95.0 degrees",
+      "description": "Upper Threshold Exceeded"
+    }
+  ]
+}
+```
+
 ##### Health color
 
 Each node has one color, from its own stored data:
 
-1. Yellow, when `lastMessageAt` is empty or more than 15 minutes before the RTC time. Yellow wins over Red and Green.
-2. Red, when the latest stored weather trips any enabled Rule on that node.
-3. Green otherwise. A recent Ping Response (0) with no weather yet is Green.
+1. Yellow, shown as `Unreachable`, when `lastMessageAt` is empty or more than 15 minutes before the RTC time. Yellow wins over Red and Green.
+2. Red, shown as `Alert`, when the latest stored weather trips any enabled Rule on that node.
+3. Green, shown as `Good`, otherwise. A recent Ping Response (0) with no weather yet is Green.
 
 CP-01 recalculates this every minute and whenever that node's record changes.
 
-##### When the file is written
+##### When the files are written
 
-Write `CP-01-Settings.json` after every change to saved data:
+Write only the file whose saved data changed:
 
-- Ping Response (0), Weather Report (5), or Get Settings Response (7) updates that node's record, then the file is written.
-- Set Settings (8) updates that node's `nodeSettings` to the payload just sent, then the file is written.
-- Nodes Save, Rules Save, WM-01 General Settings Save, delete, Subscribe (2), Unsubscribe (3), and the mute control write the file.
+- `panel.json` is written when the mute control changes `alertAudio`.
+- `log.json` is written when a message is sent or received, and when Clear removes the log entries.
+- `nodes.json` is written when a node record changes: Nodes Save, Rules Save, WM-01 General Settings Save, delete, Subscribe (2), Unsubscribe (3), Set Settings (8), Ping Response (0), Weather Report (5), and Get Settings Response (7).
+- `alerts/<meshNodeID>.json` is written when a new alert row is added for that node. When a new row would make 51, remove the oldest row first.
+- When a saved `meshNodeID` changes, rename that node's alerts file to the new id.
+- When a node is deleted, remove its record from `nodes.json` and delete `alerts/<meshNodeID>.json`.
 
 Edits still marked temporary, waiting for Save or Set, are kept in working memory only. They are gone after power-off.
 
@@ -422,12 +483,12 @@ Edits still marked temporary, waiting for Save or Set, are kept in working memor
 Run this before the Main Dashboard is shown:
 
 1. Read the RTC.
-2. Read `CP-01-Settings.json` from the flash card into working memory.
-3. If the file is missing, create it with `alertAudio` true and `nodes` empty, then load that file.
+2. Read `panel.json`, `nodes.json`, `log.json`, and each `alerts/<meshNodeID>.json` from the flash card into working memory.
+3. If a file is missing, create it and then load it. A missing `panel.json` is created with `alertAudio` true. A missing `nodes.json` is created with `nodes` empty. A missing `log.json` is created with `entries` empty. A node with no alerts file has no alert rows.
 4. Calculate each node's health color from the loaded record.
-5. Show the Main Dashboard from those records.
+5. Show the Main Dashboard from those records. When `nodes` is empty, the dashboard shows the empty state described on that screen.
 
-Opening a WM-01 Node Screen later uses the loaded record for that node. Gauges, alert rows, Rules, the last-message time, and Node Settings are the stored values. The user does not need a new message before the last data is visible.
+Opening a WM-01 Node Screen later uses the loaded record for that node. Gauges, alert rows, Rules, the last-message time, and Node Settings are the stored values. Opening the CP-01 Log screen shows the stored log. The user does not need a new message before the last data is visible.
 
 #### Associating messages with a node
 
@@ -445,7 +506,7 @@ Screens that list every node (Main Dashboard table, health pie, Nodes tab) updat
 flowchart LR
   inbound[Inbound_message] --> match[Match_fni_to_saved_meshNodeID]
   match --> record[That_node_record]
-  record --> file[CP01_Settings_json]
+  record --> file[nodes_json_and_alerts_file]
   record --> allNodes[Main_Dashboard_row_and_pie]
   record --> oneNode[Refresh_WM01_screen_only_when_it_is_bound_to_this_record]
 ```
@@ -454,26 +515,36 @@ flowchart LR
 
 ##### CP-01 Main Dashboard
 
-Source: `CP-01/CP-01 Screens.bmpr`.
+Source: `CP-01/CP-01 Main Dashboard.png`.
 
-The table lists every monitored node. The pie chart counts those same nodes by health color.
+The header title is `Dashboard`. The table lists every monitored node. The pie chart counts those same nodes by health color. The smoke-detector rows in the mockup are sample art. This document specifies WM-01; other node types can be added later.
 
 ###### Main Dashboard display elements
 
 **Date/Time.** Upper right. Current RTC date and time. Refresh every minute.
 
-**Node Health Pie Chart.** Center, upper screen. One slice each for Green, Red, and Yellow, using the health color rules. Show the count of nodes in each slice.
+**Node Health Pie Chart.** Center, upper screen. One slice each for Green, Red, and Yellow, using the health color rules. Show the count of nodes in each slice. The legend to the right of the pie is:
 
-**Nodes Table.** Scrollable. One row per stored node. Columns:
+- Green square: `Good`
+- Red square: `Alert`
+- Yellow square: `Unreachable`
 
-- Status: the node's health color
+The counts drawn in the mockup pie are sample data.
+
+When no nodes are stored, keep the pie area and the legend. Do not draw slices and do not show a count in a slice. Show an empty circle with `No nodes` in the center.
+
+**Nodes Count.** `Nodes` followed by the number of stored nodes in parentheses, above the table. When no nodes are stored, show `Nodes (0)`.
+
+**Nodes Table.** Scrollable. One row per stored node. When no nodes are stored, keep the column headers and the scrollbar, show no rows, and show `No nodes are being monitored. Add a node in Settings.` in the table body. There are no View or Ping buttons in that state. When the first node is saved, replace this empty display with the pie slices, the counts, and that node's row. Columns:
+
+- Status: a colored square for the node's health color
 - Name
 - Description
-- Last message: `lastMessageAt`
-- Subscribed: checked when `subscribed` is true. This column is display-only. The same rules as the Nodes tab apply
+- Last Message Date/Time: `lastMessageAt`
+- Subscribed: checked when `subscribed` is true. This column is display-only. The same rules as the Nodes tab apply. The mockup shows `T` for a checked box
 - Actions: View and Ping
 
-Status and last-message time refresh when that row's record changes, and health color also refreshes on the one-minute check. Columns that show the Balsamiq sort icon can be sorted ascending or descending.
+Status and last-message time refresh when that row's record changes, and health color also refreshes on the one-minute check. Status, Name, and Last Message Date/Time show the sort icon and can be sorted ascending or descending. Description and Subscribed are not sorted.
 
 ###### Main Dashboard controls
 
@@ -481,7 +552,7 @@ Status and last-message time refresh when that row's record changes, and health 
 
 Process, click: open the CP-01 Main Dashboard.
 
-**Mute/Unmute Alerts Button.** Upper right, below the date/time. The buzzer sounds when a new alert row is added and `alertAudio` is true.
+**Mute/Unmute Alerts Button.** Upper right, below the date/time. The mockup caption is `Mute/Unmute Alerts`. The buzzer sounds when a new alert row is added and `alertAudio` is true.
 
 - When `alertAudio` is true, the button label is `Mute Alerts`.
 - When `alertAudio` is false, the button label is `Unmute Alerts`.
@@ -490,9 +561,13 @@ Process, click:
 
 1. Reverse `alertAudio`.
 2. Update the button label.
-3. Write `CP-01-Settings.json`.
+3. Write `panel.json`.
 
-**Settings Button.** Upper right, below the mute button.
+**Log Button.** Upper right, below the mute button and above Settings. This button is on the Main Dashboard mockup in `CP-01/CP-01 Screens.bmpr`.
+
+Process, click: open the CP-01 Log screen.
+
+**Settings Button.** Upper right, below the Log button.
 
 Process, click: open CP-01 General Settings.
 
@@ -505,11 +580,68 @@ Process, click: when the row's `type` is `WM-01`, open the WM-01 Node Screen bou
 Process, click:
 
 1. Send Ping Request (1) with `tni` set to that row's saved `meshNodeID`.
-2. The node replies with Ping Response (0). The received-message process then updates that row's `lastMessageAt`.
+2. Append that send to the message log.
+3. The node replies with Ping Response (0). The received-message process then updates that row's `lastMessageAt`.
 
 **Nodes Scrollbar.** Right side of the table.
 
 Process, drag or scroll: scroll the table.
+
+##### CP-01 Log
+
+Source: `CP-01/CP-01 Log.png`. The header title is `Control Panel Log`.
+
+This screen shows the rolling message log. CP-01 adds one entry whenever it sends a message and whenever it receives a message. The log keeps at most 50 entries. When a new entry would make 51, remove the oldest entry first. The stored log survives power-off and is shown again after startup.
+
+The sample rows in the mockup are:
+
+| Date/Time | Direction | Message | From | To | Detail |
+| --- | --- | --- | --- | --- | --- |
+| 11/19/2026 10:00 AM | Sent | Ping Request (1) | Control Panel (3232321) | Laundry Weather Monitor (34848484) | |
+| 11/19/2026 10:00 AM | Received | Ping Response (0) | Laundry Weather Monitor (34848484) | Control Panel (3232321) | |
+| 11/19/2026 10:05 AM | Received | Weather Report (5) | Laundry Weather Monitor (34848484) | Control Panel (3232321) | 95.5 F, 29.9 inHg, 33%, 4.5 mph, 0 in/h |
+
+###### Log display elements
+
+**Log Date/Time.** Upper right. Current RTC date and time. Refresh every minute.
+
+**Log Table.** Scrollable. One row per stored log entry, oldest first until the user sorts a column. Columns:
+
+- Date/Time: RTC time when CP-01 sent or received the message. Display it as `M/D/YYYY h:MM AM`, as in the sample.
+- Direction: `Sent` or `Received`.
+- Message: the canonical name and type, for example `Ping Request (1)` or `Weather Report (5)`.
+- From: the sender, as `<node name> (<meshNodeID>)`.
+- To: the receiver, in the same form.
+- Detail: a short summary of the message body. Leave it empty when the message has no body fields beyond `mtp`, `fni`, and `tni`.
+
+From and To use `Control Panel` and this CP-01 node's painlessMesh id for the panel. For any other id, use the saved node `name` when that `meshNodeID` is in the node list. When the id is not in the node list, show the `meshNodeID` only.
+
+Detail for the messages that carry a body:
+
+- Weather Report (5): temperature, pressure, humidity, wind speed, and rain, in that order, with units `F`, `inHg`, `%`, `mph`, and `in/h`. The sample is `95.5 F, 29.9 inHg, 33%, 4.5 mph, 0 in/h`.
+- Get Settings Response (7) and Set Settings (8): the sampling interval, the report interval, and whether reporting is enabled. Example: `sample 15 s, report 5 min, enabled`. Use `disabled` when `environmentReportEnabled` is false.
+
+Date/Time, Direction, Message, From, and To show the sort icon and can be sorted ascending or descending. Detail is not sorted.
+
+When a message is logged and this screen is open, refresh the table.
+
+###### Log controls
+
+**Log Home Button.** Upper left, house icon.
+
+Process, click: open the CP-01 Main Dashboard.
+
+**Clear Button.** Upper right, below the date/time.
+
+Process, click:
+
+1. Remove every entry from `log.json`.
+2. Write `log.json`.
+3. Refresh the log table. The table is empty.
+
+**Log Scrollbar.** Right side of the table.
+
+Process, drag or scroll: scroll the log rows.
 
 ##### CP-01 General Settings
 
@@ -578,7 +710,7 @@ Process, click:
 
 1. Write the temporary table changes into the node records.
 2. When a row's type is set to `WM-01` and that record does not yet have Rules, store the default WM-01 Rules triples.
-3. Write `CP-01-Settings.json`.
+3. Write `nodes.json`. When a saved `meshNodeID` changed, rename that node's alerts file to the new id.
 4. Disable the Nodes Save button.
 
 **Delete Button.** One per row, at the far right.
@@ -587,9 +719,9 @@ Process, click:
 
 1. Ask the user to confirm with a popup.
 2. When the user confirms:
-   1. If `subscribed` is true, send Unsubscribe (3) with `tni` set to that record's saved `meshNodeID`.
-   2. Remove that node's record, including Rules, weather, alert rows, and node settings.
-   3. Write `CP-01-Settings.json`.
+   1. If `subscribed` is true, send Unsubscribe (3) with `tni` set to that record's saved `meshNodeID`, and append that send to the message log.
+   2. Remove that node's record, including Rules, weather, and node settings, from `nodes.json`.
+   3. Write `nodes.json` and delete `alerts/<meshNodeID>.json` for that node.
    4. The node disappears from every list, and CP-01 no longer keeps alerts for it.
 
 **Add Button.** Above the table, on the right.
@@ -641,7 +773,8 @@ Process, click: open the CP-01 Main Dashboard.
 Process, click:
 
 1. Send Ping Request (1) with `tni` set to the bound record's saved `meshNodeID`.
-2. The node replies with Ping Response (0), which updates this record's `lastMessageAt` and this header when this screen is still bound to that record.
+2. Append that send to the message log.
+3. The node replies with Ping Response (0), which updates this record's `lastMessageAt` and this header when this screen is still bound to that record.
 
 **Node Screen Tab Headers.** `Dashboard`, `Rules`, `General Settings`, `Node Settings`.
 
@@ -649,7 +782,7 @@ Process, click: show that tab for the bound node.
 
 ###### Dashboard Tab
 
-**Alerts Table.** Under the `Alerts` label. Rows are this node's `alerts`, newest first. Columns: Date/Time, Name, Value, Description. The table scrolls.
+**Alerts Table.** Under the `Alerts` label. Rows are this node's stored alert rows, newest first, at most 50. Columns: Date/Time, Name, Value, Description. The table scrolls.
 
 **Last Weather Update Received.** Under the alerts table. This node's `weather.receivedAt`.
 
@@ -670,7 +803,8 @@ Each gauge refreshes when this node's weather record changes.
 Process, click:
 
 1. Send Weather Report Request (4) with `tni` set to the bound record's saved `meshNodeID`.
-2. The node replies with Weather Report (5). The received-message process stores it on that node and refreshes this tab when the screen is still bound to that node.
+2. Append that send to the message log.
+3. The node replies with Weather Report (5). The received-message process stores it on that node and refreshes this tab when the screen is still bound to that node.
 
 **Alerts Scrollbar.** Right side of the alerts table.
 
@@ -680,7 +814,7 @@ Process, drag or scroll: scroll the alert rows.
 
 ###### Rules Tab
 
-The values are the bound node's `rules` in `CP-01-Settings.json`. Editing this tab does not send Set Settings (8) and does not change `nodeSettings`.
+The values are the bound node's `rules` in `nodes.json`. Editing this tab does not send Set Settings (8) and does not change `nodeSettings`.
 
 **Rules Save Button.** Upper right. Enabled when there are temporary changes.
 
@@ -688,7 +822,7 @@ Process, click:
 
 1. Store the temporary Rules on this node record.
 2. Recalculate this node's health color from the stored weather and the new Rules.
-3. Write `CP-01-Settings.json`.
+3. Write `nodes.json`.
 4. Disable the Rules Save button.
 
 **Rules Disable All Button.** On the line under the Below / Above headings, left of Enable All.
@@ -738,7 +872,7 @@ Edits the bound node's `meshNodeID`, `name`, and `description`. Subscription but
 Process, click:
 
 1. Store the temporary `meshNodeID`, `name`, and `description` on this record.
-2. Write `CP-01-Settings.json`.
+2. Write `nodes.json`. When the saved `meshNodeID` changed, rename that node's alerts file to the new id.
 3. Disable the button.
 4. Refresh the header identity from the saved values.
 
@@ -763,18 +897,20 @@ Process, edit: keep the value temporarily and enable Save.
 Process, click:
 
 1. Send Subscribe (2) with `tni` set to the bound record's saved `meshNodeID`.
-2. Set `subscribed` true, `lastSubscriptionAction` to `Subscribed`, and `lastSubscriptionAt` to the RTC time.
-3. Update the last-action line and the Subscribed checkbox on the Nodes tab and the Main Dashboard.
-4. Write `CP-01-Settings.json`.
+2. Append that send to the message log.
+3. Set `subscribed` true, `lastSubscriptionAction` to `Subscribed`, and `lastSubscriptionAt` to the RTC time.
+4. Update the last-action line and the Subscribed checkbox on the Nodes tab and the Main Dashboard.
+5. Write `nodes.json`.
 
 **Unsubscribe Button.** To the right of Subscribe.
 
 Process, click:
 
 1. Send Unsubscribe (3) with `tni` set to the bound record's saved `meshNodeID`.
-2. Set `subscribed` false, `lastSubscriptionAction` to `Unsubscribed`, and `lastSubscriptionAt` to the RTC time.
-3. Update the last-action line and the Subscribed checkbox on the Nodes tab and the Main Dashboard.
-4. Write `CP-01-Settings.json`.
+2. Append that send to the message log.
+3. Set `subscribed` false, `lastSubscriptionAction` to `Unsubscribed`, and `lastSubscriptionAt` to the RTC time.
+4. Update the last-action line and the Subscribed checkbox on the Nodes tab and the Main Dashboard.
+5. Write `nodes.json`.
 
 ###### Node Settings Tab
 
@@ -786,15 +922,16 @@ After a user change, enable Set when the draft has `environmentSamplingIntervalS
 
 **Node Settings Get Button.** Top right, left of Set.
 
-Process, click: send Get Settings (6) with `tni` set to the bound record's saved `meshNodeID`. Get Settings Response (7) fills this tab when the screen is still bound to that node. Set stays disabled until the user then changes a value.
+Process, click: send Get Settings (6) with `tni` set to the bound record's saved `meshNodeID`, and append that send to the message log. Get Settings Response (7) fills this tab when the screen is still bound to that node. Set stays disabled until the user then changes a value.
 
 **Node Settings Set Button.** Top right, right of Get.
 
 Process, click, when the button is enabled:
 
 1. Send Set Settings (8) to the bound record's saved `meshNodeID`. The body is the draft schedule and the five alert triples. `subscribers` is omitted.
-2. Store that payload as this node's `nodeSettings`, with `storedAt` set to the RTC time.
-3. Write `CP-01-Settings.json`.
+2. Append that send to the message log.
+3. Store that payload as this node's `nodeSettings`, with `storedAt` set to the RTC time.
+4. Write `nodes.json`.
 
 **Environment Sampling Seconds.** Right of the `Environment Sampling` label. Seconds between samples. The mockup shows the word `Every` before the field and `seconds` after it.
 
@@ -838,15 +975,30 @@ The alert rows use the same locations and entry rules as the Rules tab. The proc
 | Rain Above | Rain line, Above column | Positive number. Unit: in/h |
 | Rain Enabled | Rain line, Enabled column | On/off |
 
+#### Message log
+
+Run this whenever CP-01 sends a message or receives a message, including a received message whose `fni` matches no saved node.
+
+1. Build one log entry:
+   - `dateTime`: the RTC time.
+   - `direction`: `Sent` or `Received`.
+   - `message`: the canonical name and type.
+   - `from` and `to`: the From and To text described on the CP-01 Log screen.
+   - `detail`: the Detail text described on the CP-01 Log screen.
+2. If `log.json` already has 50 entries, remove the oldest entry.
+3. Append the new entry.
+4. Write `log.json`.
+5. When the CP-01 Log screen is open, refresh the table.
+
 #### Processes for received messages
 
-These processes run when a message arrives. Each one starts by matching `fni` to a saved `meshNodeID`. If there is no match, the process stops.
+These processes run when a message arrives. First append the message to the log. Then match `fni` to a saved `meshNodeID`. If there is no match, stop. The log entry is kept.
 
 ##### Weather Report (5) received
 
 1. Match `fni` to a node record. Stop when there is no match.
 2. Store `temperature`, `pressure`, `humidity`, `windSpeed`, and `rainInchesPH` on that node's `weather`, and set `weather.receivedAt` and `lastMessageAt` to the RTC time.
-3. For each Rule measurement, append an alert row when this report trips that Rule and the previous stored weather for this node did not trip the same side of that Rule. A first report with no previous weather appends a row for each measurement that trips. The row fields are:
+3. For each Rule measurement, append an alert row when this report trips that Rule and the previous stored weather for this node did not trip the same side of that Rule. A first report with no previous weather appends a row for each measurement that trips. Keep at most 50 alert rows for the node, newest first. When a new row would make 51, remove the oldest row first. The row fields are:
    - Date/Time: `weather.receivedAt`
    - Name: `Temperature`, `Pressure`, `Humidity`, `Wind Speed`, or `Rain`
    - Value: the measurement with its unit (`degrees`, `inHg`, `%`, `mph`, or `in/h`)
@@ -855,7 +1007,7 @@ These processes run when a message arrives. Each one starts by matching `fni` to
 5. Recalculate that node's health color.
 6. Refresh that node's Main Dashboard row and the pie chart.
 7. When the open WM-01 Node Screen is bound to this record, refresh its header, gauges, last-weather time, and alerts table.
-8. Write `CP-01-Settings.json`.
+8. Write `nodes.json`. When an alert row was added or removed, write `alerts/<meshNodeID>.json` for this node.
 
 A Weather Report (5) that WM-01 sends because its own alert tripped is still only measurements. The alert row exists when this node's Rules trip.
 
@@ -866,7 +1018,7 @@ A Weather Report (5) that WM-01 sends because its own alert tripped is still onl
 3. Recalculate that node's health color.
 4. Refresh that node's Main Dashboard row and the pie chart.
 5. When the open WM-01 Node Screen is bound to this record, refresh its header last-message time and status color.
-6. Write `CP-01-Settings.json`.
+6. Write `nodes.json`.
 
 ##### Get Settings Response (7) received
 
@@ -877,7 +1029,7 @@ A Weather Report (5) that WM-01 sends because its own alert tripped is still onl
 5. Refresh that node's Main Dashboard row and the pie chart.
 6. When the Node Settings tab is open for this record, fill the fields from the message.
 7. When the WM-01 Node Screen header is showing this record, refresh the last-message time and status color.
-8. Write `CP-01-Settings.json`.
+8. Write `nodes.json`.
 
 ### WM-01 - Laundry Weather Monitor
 
