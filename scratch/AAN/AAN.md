@@ -1048,7 +1048,7 @@ Node type: WM-01
 
 **BME280.** Connected with the Qwiic cable (I2C).
 
-**Anemometer (P/N Yuecoomg948qozmu).** The anemometer positive wire connects to pin A2 (GPIO34, ADC1). The anemometer negative wire connects to GND. See `WM-01/Anemometer Wiring.png`.
+**Anemometer (P/N Yuecoomg948qozmu).** The anemometer positive wire connects through a 10 kΩ resistor to pin A2 (GPIO34, ADC1). A 1 µF capacitor connects from that pin to GND. A 3.3 V Zener diode connects from that pin to GND, with the cathode on the pin and the anode on GND. The anemometer negative wire connects to GND. See `WM-01/Anemometer Wiring Schematic.png`.
 
 **Sparkfun Rain Gauge (P/N SEN-28867).** One rain-gauge wire connects to pin A0 (GPIO26). The other connects to GND. See `WM-01/Rain Gauge Schematic.txt`.
 
